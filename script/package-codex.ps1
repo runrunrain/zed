@@ -17,6 +17,7 @@ try {
     $version = (Select-String -Path crates/zed/Cargo.toml -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
     $name = "Zed-Codex-Markdown-$version-windows-x64"
     if (!$SkipBuild) {
+        $env:RELEASE_VERSION = $version
         $env:TEMP = $env:TMP = (New-Item -Force -ItemType Directory target/tmp).FullName
         $env:PROTOC = (Get-Command protoc.exe).Source
         $env:CMAKE_POLICY_VERSION_MINIMUM = '3.5'
