@@ -111,11 +111,37 @@ impl JsonSchema for FontFeaturesContent {
     }
 }
 
+/// Language of the application interface.
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    Default,
+    Serialize,
+    Deserialize,
+    PartialEq,
+    Eq,
+    JsonSchema,
+    MergeFrom,
+    strum::VariantArray,
+    strum::VariantNames,
+)]
+pub enum UiLanguage {
+    #[default]
+    #[serde(rename = "en")]
+    English,
+    #[serde(rename = "zh-CN")]
+    #[strum(serialize = "简体中文")]
+    SimplifiedChinese,
+}
+
 /// Settings for rendering text in UI and text buffers.
 
 #[with_fallible_options]
 #[derive(Clone, PartialEq, Debug, Default, Serialize, Deserialize, JsonSchema, MergeFrom)]
 pub struct ThemeSettingsContent {
+    /// The language used for interface labels and menus.
+    pub ui_language: Option<UiLanguage>,
     /// The default font size for text in the UI.
     pub ui_font_size: Option<FontSize>,
     /// The name of a font to use for rendering in the UI.

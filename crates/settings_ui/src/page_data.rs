@@ -80,9 +80,20 @@ pub(crate) fn settings_data(cx: &App) -> Vec<SettingsPage> {
 }
 
 fn general_page() -> SettingsPage {
-    fn general_settings_section() -> [SettingsPageItem; 8] {
+    fn general_settings_section() -> [SettingsPageItem; 9] {
         [
             SettingsPageItem::SectionHeader("General Settings"),
+            SettingsPageItem::SettingItem(SettingItem {
+                files: USER,
+                title: "Interface Language",
+                description: "Select the display language. Restart Zed to refresh all menus.",
+                field: Box::new(SettingField {
+                    json_path: Some("ui_language"),
+                    pick: |s| s.theme.ui_language.as_ref(),
+                    write: |s, value| s.theme.ui_language = value,
+                }),
+                metadata: None,
+            }),
             SettingsPageItem::SettingItem(SettingItem {
                 files: PROJECT,
                 title: "Project Name",

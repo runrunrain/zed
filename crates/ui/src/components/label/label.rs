@@ -206,7 +206,7 @@ impl LabelCommon for Label {
 
 impl RenderOnce for Label {
     fn render(self, _window: &mut Window, _cx: &mut App) -> impl IntoElement {
-        self.base.child(self.label)
+        self.base.child(crate::locale::label(self.label, _cx))
     }
 }
 

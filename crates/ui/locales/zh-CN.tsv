@@ -1,0 +1,1889 @@
+(no current branch)	（无当前分支）
+* [new branch]	* [新分支]
+**Here is a link https://zed.dev to zeds website**	**这是一个链接 https://zed.dev 到 zeds 网站**
+- Create one at:	- 访问以下网址创建一个：
+- Create one by visiting:	- 访问以下网址创建一个：
+- Get your API key from:	- 从以下位置获取您的 API 密钥：
+- Paste it below and press enter:	- 将其粘贴在下面并按回车：
+- Paste your API key below and hit enter to use the assistant	- 将您的 API 密钥粘贴到下方并按 Enter 键使用助手
+- Paste your API key below and hit enter to use the assistant:	- 将您的 API 密钥粘贴到下方并按 Enter 键使用助手：
+.. 1 file not shown	.. 1 个文件未显示
+// No data has been collected yet	// 尚未收集数据
+1 Change	1 处更改
+1 change	1 个更改
+1 hour ago	1 小时前
+1 minute ago	1 分钟前
+1 month ago	1 个月前
+1 week ago	1 周前
+1 year ago	1 年前
+<no branch>	<无分支>
+<no name>	<无名>
+========== starting zed ==========	============= 启动 zed ============
+A dirty multi buffer should be present in the pane	窗格中应存在脏的多缓冲区
+A file or folder with the same name already exists. Replacing it will overwrite its current contents.	已存在同名文件或文件夹。替换它将覆盖其当前内容。
+API key configured	API 密钥已配置
+API key configured.	API 密钥已配置
+Aborting. Could not find rsync which is required for auto-updates.	中止。未找到自动更新所需的 rsync。
+About Zed	关于 Zed
+About Zed…	关于 Zed…
+Accent Text	强调文本
+Accept	接受
+Accept Generated Command	接受生成的命令
+Accept Generation	接受生成
+Accept Transform	接受转换
+Accept invite	接受邀请
+Accepted	已接受
+Access Key ID	访问密钥 ID
+Action	操作
+Action Button States	操作按钮状态
+Action Invoked	操作已调用
+Active	激活
+Active Tab	激活标签
+Active editor should have exactly one selection after any outline panel interactions	任何大纲面板交互后，活动编辑器应有一个选择
+Add Context	添加上下文
+Add Cursor Above	在上方添加光标
+Add Cursor Below	在下方添加光标
+Add Custom Server…	添加自定义服务器…
+Add Folder to Project…	添加文件夹到项目...
+Add Nickname to Server	添加服务器昵称
+Add a Contact	添加联系人
+Add a nickname for this server	给服务器添加昵称
+Add a prompt…	添加提示词…
+Add to Default Prompt	添加到默认提示词
+Added	已添加
+Advanced Settings	高级设置
+After cancelling and closing the modal, no rows should be highlighted	取消并关闭模式后，不应高亮任何行
+After confirming and closing the modal, no rows should be highlighted	确认并关闭模式后，不应高亮任何行
+After opening an excerpt, new editor should be open	打开摘录后，应打开新的编辑器
+After opening, should move the caret to the opened outline entry's position	打开后，应将插入符移动到打开的大纲条目的位置
+After reaching the end of the text, position should not change when moving right	到达文本末尾后，向右移动时位置不应改变
+After selecting a text with multibyte unicode characters, the character count should be correct	选择包含多字节 Unicode 字符的文本后，字符计数应正确
+Agent Configuration	智能体配置
+Agent Panel	代理面板
+Agent Panel Font	智能体面板字体
+Agent panel not found	未找到代理面板
+AgentPanel	代理面板
+Ahead and behind remote	既领先又落后于远程
+Ahead of Remote	领先远程
+Ahead of remote	领先于远程
+All	全部
+All Files	所有文件
+All Models	所有模型
+All dirty items from the multi buffer are in the pane still, no save prompts should be shown	多缓冲区中的所有脏项目仍在窗格中，不应显示保存提示
+All files	所有文件
+Already up to date	已经是最新的
+Also search files ignored by configuration	也搜索配置忽略的文件
+Always	始终
+Anthropic API key is not set	Anthropic API 密钥未设置
+App state dropped	应用状态已删除
+Appearance	外观
+Apply All	全部应用
+Are you sure you want to quit?	您确定要退出吗？
+Are you sure you want to restart?	您确定要重启吗？
+Are you sure?	您确定吗？
+Ascending	升序
+Ask and build anything.	询问并构建任何内容。
+Assets should never return None	资源永远不应返回空
+Assistant	助手
+Assistant Panel	助手面板
+Assistant:	助手：
+At least one LLM provider must be configured to use the Assistant.	至少必须配置一个 LLM 提供者才能使用助手。
+Author	作者
+Authorized.	已验证。
+Authors	作者
+Auto Height	自动高度
+Auto Open Files	自动打开文件
+Auto Save	自动保存
+Auto Signature Help	自动签名帮助
+Auto Update	自动更新
+Auto Width	自动宽度
+Auto update failed	自动更新失败
+Auto-updates disabled for non-bundled app.	禁用非捆绑应用的自动更新。
+Available roles: You (User), Assistant, System	可用角色：你（用户）、助手、系统
+Back	返回
+Backup handshake request failed, continuing without handshake	备份握手请求失败，继续不进行握手
+Base Keymap	基础键位映射
+Bedrock Model Catalog	Bedrock 模型目录
+Beginning of the line should be at first line, before any characters	行的开头应在第一行，位于任何字符之前
+Behavior Settings	行为设置
+Behind remote	落后于远程
+Bindings failed	绑定失败
+Body Text	正文
+Book Onboarding	预定入职
+Branch name could not be retrieved	无法检索分支名称
+Branches	分支
+Buffer Font	编辑器字体
+Buffer Font Family	缓冲区字体系列
+Buffer Font Ligatures	缓冲区字体连字
+Buffer Font Size	缓冲区字体大小
+Buffer Font Weight	缓冲区字体粗细
+Buffer Search	缓冲区搜索
+Buffer has no path.	缓冲区没有路径。
+Buffer that had a path unexpectedly no longer has a path.	缓冲区有一个路径，但意外地不再有路径。
+Build better with Zed Pro	使用 Zed Pro 构建更好
+Built-in prompt	内置提示词
+C support is built-in to Zed!	Zed 内置了 C 支持！
+C++ support is built-in to Zed!	Zed 内置了 C++ 支持！
+CLI should already be installed	CLI 应该已经安装
+Cache warming completed successfully	缓存预热成功完成
+Call Ended	呼叫结束
+Call failed	呼叫失败
+Calling	呼叫
+Calls	通话
+Cancel	取消
+Cancel Assist	关闭
+Cancel edit message	取消编辑消息
+Cancel invite	取消邀请
+Canceled	已取消
+Cannot drop files on a remote project	无法将文件拖放到远程项目
+Cannot find username in stored credentials	在存储的凭据中找不到用户名
+Change Model	更改模型
+Changed	更改
+Changes will be discarded	更改将被丢弃。
+Changes won't be discarded	更改将不被丢弃。
+Channel Joined	已加入频道
+Channel Notes Opened	频道笔记已打开
+Channel message not found	频道消息未找到
+Channels	频道
+Chat	聊天
+Chat Panel	聊天面板
+Check for Updates	检查更新
+Checking for Zed updates…	检查 Zed 更新中…
+Choose a Keymap	选择键盘布局
+Choose a Theme	选择主题
+Clear	清除
+Clear All Breakpoints	清除所有断点
+Clear Outputs	清除输出
+Clear all Breakpoints	清除所有断点
+Clearing old panes	清除旧窗格
+Click to Open Assistant Panel	点击打开助手面板
+Click to add it	点击添加
+Click to open the Assistant Panel	点击打开助手面板
+Click to restart and update Zed	点击重新启动并更新 Zed
+Click to try again	点击重试
+Close	关闭
+Close All	全部关闭
+Close All Docks	关闭所有面板
+Close Assistant	关闭助手
+Close Clean	清理关闭
+Close Editor	关闭编辑器
+Close Entry	关闭条目
+Close Left	关闭左侧
+Close Others	关闭其他
+Close Project	关闭项目
+Close Right	关闭右侧
+Close Search Bar	关闭搜索栏
+Close Tab	关闭标签页
+Close Terminal Tab	关闭终端
+Close Window	关闭窗口
+Close reply	关闭回复
+Closing all buffers but the multi buffer failed	关闭除多缓冲区外的所有缓冲区失败
+Closing multi buffer failed	关闭多缓冲区失败
+Closing the multi buffer failed	关闭多缓冲区失败
+Code Actions	代码操作
+Code block	代码块
+Collab Panel	协作面板
+Collaboration	协作
+Collaboration Panel	协作面板
+Collapse All	折叠所有
+Colors	颜色
+Column Git Blame	列 Git 追溯
+Command	命令
+Command Palette...	命令面板...
+Commit	提交
+Commit All	提交所有
+Commit Tracked	提交追踪
+Commit all changes triggered	提交所有更改触发
+Commit all changes, including unstaged changes	提交所有更改，包括未暂存的更改
+Commit all staged changes	提交所有暂存的更改
+Commit changes to tracked files	提交更改至追踪文件
+Commit in progress	提交进行中
+Commit staged changes	提交暂存更改
+Commit staged changes triggered	提交暂存的更改触发
+Components	组件
+Configuration	配置
+Configure	配置
+Configure Assistant	配置助手
+Configure Excluded Files	配置排除文件
+Configure Provider	配置提供商
+Configure Providers	配置提供商
+Configure a Provider	配置提供商
+Configure at least one LLM provider to start using the panel.	配置至少一个 LLM 提供商以开始使用面板。
+Configure your Assistant	配置您的助手
+Configured Models	已配置模型
+Confirm Assist	确认助手
+Conflict Text	冲突文本
+Conflicted	冲突
+Conflicts	冲突
+Connect	连接
+Connect New Server	连接新服务器
+Connect to GitHub	连接到 GitHub
+Connected	已连接
+Connecting to kernel...	连接到内核...
+Contacts	联系人
+Context Cached	上下文已缓存
+Context Servers	上下文服务器
+Continue	继续
+Copied into clipboard	复制到剪贴板
+Copied!	复制成功!
+Copilot Chat requires an active GitHub Copilot subscription. Please ensure Copilot is configured and try again, or use a different Assistant provider.	Copilot 聊天需要一个活动的 GitHub Copilot 订阅。请确保 Copilot 配置正确并重试，或使用其他助手提供者。
+Copilot Enabled!	Copilot 已启用!
+Copilot chat is not enabled	Copilot 聊天未启用
+Copilot had issues starting. Please try restarting it. If the issue persists, try reinstalling Copilot.	Copilot 启动时出现问题。请尝试重新启动。如果问题仍然存在，请尝试重新安装 Copilot。
+Copilot has started!	Copilot 已启动!
+Copilot is disabled	Copilot 已禁用
+Copilot is starting...	Copilot 正在启动...
+Copilot is still starting, please wait for Copilot to start then try again	Copilot 仍在启动中，请等待 Copilot 启动后重试
+Copilot must be enabled for Copilot Chat to work. Please enable Copilot and try again.	Copilot 必须启用才能使用 Copilot 聊天。请启用 Copilot 并重试。
+Copy	复制
+Copy Channel Link	复制频道链接
+Copy Codeblock	复制代码块
+Copy Description	复制描述
+Copy Error Message	复制错误消息
+Copy Extension ID	复制扩展 ID
+Copy Link	复制链接
+Copy Output	复制输出
+Copy Path	复制路径
+Copy Permalink	复制永久链接
+Copy Relative Path	复制相对路径
+Copy Server Address	复制服务器地址
+Copy and Trim	复制并修剪
+Copy channel link	复制频道链接
+Copy commit SHA	复制提交 SHA
+Copy link to section	复制到部分链接
+Copy message text	复制消息文本
+Copy private channel link.	复制私有频道链接。
+Copy public channel link.	复制公共频道链接。
+Copying external entries is not supported for remote worktrees	不支持为远程工作树复制外部条目
+Could not bind parameter to first index	无法将参数绑定到第一个索引
+Could not bind parameter to second index	无法将参数绑定到第二个索引
+Could not bind parameter to third index	无法将参数绑定到第三个索引
+Could not check for updates	不能检查更新
+Could not create db directory	不能创建数据库目录
+Could not retrieve inserted pane_id	无法检索插入的 pane_id
+Could not send write action to background thread	无法将写入操作发送到后台线程
+Could not start inotify	无法启动 inotify
+Couldn't open file picker due to missing xdg-desktop-portal implementation.	由于缺少 xdg-desktop-portal 实现，无法打开文件选择器。
+Couldn't retrieve group_id from inserted pane_group	无法从插入的窗格组中检索 group_id
+Create	创建
+Create a channel	创建频道
+Create a pull request	创建拉取请求
+Create one by visiting	通过访问创建一个
+Create your custom command	创建您的自定义命令
+Create your first prompt:	创建您的第一个提示词:
+Created Text	创建文本
+Credentials configured.	凭证已配置。
+Current Call	当前通话
+Current change will be discarded	当前更改将被丢弃
+Cursor	光标
+Cut	剪切
+Dark	深色
+Data Collection Disabled	数据收集已禁用
+Data Collection Enabled	数据收集已启用
+Debugger	调试器
+Debugger Panel	调试器面板
+Decline	拒绝
+Decline invite	拒绝邀请
+Default	默认
+Default Key Bindings	默认键绑定
+Default Settings	默认设置
+Default Text	默认文本
+Delete	删除
+Delete Prompt	删除提示词
+Delete Remote Project	删除远程项目
+Delete Thread	删除线程
+Delete from Recent Projects...	从最近项目中删除...
+Delete message	删除
+Deleted	已删除
+Deleted Text	删除文本
+Despite not being present in the worktrees, buffers for excluded files are opened and added to the pane	尽管不在工作树中，排除文件的缓冲区仍被打开并添加到窗格中
+Diagnostics	诊断
+Did not cover external files with tests	未使用测试覆盖外部文件
+Direnv returned invalid json. See logs for more info	Direnv 返回了无效的 JSON。请查看日志获取更多信息
+Dirty multi buffer should prompt a save dialog	脏的多缓冲区应提示保存对话框
+Dirty workspace should prompt before opening the new recent project	在打开新的最近项目之前，脏工作区应提示
+Disable Copilot	禁用 Copilot
+Disabled For This File	此文件已禁用
+Disabled Text	禁用文本
+Discard	放弃
+Discard Tracked Changes	放弃已追踪的更改
+Discard all	全部放弃
+Discard all changes	丢弃所有更改
+Discard all triggered	丢弃所有触发
+Discard changes to these files?	丢弃这些文件的更改？
+Discard feedback?	关闭反馈？
+Discarded	已丢弃
+Disconnected	已断开连接
+Disconnected from SSH host	从 SSH 主机断开连接
+Disconnected from remote project	从远程项目断开连接
+Dismiss	关闭
+Dismiss this hint	关闭此提示
+Display Modes	显示模式
+Display Settings	显示设置
+Display predictions inline only when holding a modifier key (alt by default).	仅在按住修饰键（默认情况下为 alt）时内联显示预测。
+Display predictions inline when there are no language server completions available.	当没有语言服务器补全可用时，内联显示预测。
+Documentation	文档
+Documentation Viewed	已查看文档
+Don't Save	不保存
+Don't show again	不再显示
+Done	完成
+Download LM Studio	下载 LM Studio
+Download Ollama	下载 Ollama
+Downloading Zed update…	下载 Zed 更新中…
+Drag And Drop Selection	拖放选区
+Dropped repo change event	丢弃仓库更改事件
+Dropped worktree	工作树已删除
+Dropped worktree store	删除工作树存储
+Duplicate	创建副本
+Duplicate Selection	复制选择
+Eager	急切
+Edit	编辑
+Edit Breakpoint	编辑断点
+Edit Nickname	编辑昵称
+Edit Prediction	编辑预测
+Edit Prediction Status Button	编辑预测状态按钮
+Edit Prediction Status Menu	编辑预测状态菜单
+Edit Predictions	编辑预测
+Edit Settings	编辑设置
+Edit and save files directly in the results multibuffer!	直接在结果多缓冲区中编辑和保存文件！
+Edit debug.json...	编辑 debug.json...
+Edit tasks.json...	编辑 tasks.json...
+Editing message	编辑消息
+Editor	编辑器
+Editor Controls	编辑器控制
+Editor Edited	编辑器已编辑
+Editor Layout	编辑器布局
+Editor Opened	编辑器已打开
+Editor Saved	编辑器已保存
+Element	元素
+Email Us...	给我们发送电子邮件...
+Email address (optional)	电子邮件地址（可选）
+Empty prompts aren't allowed. Please provide a non-empty prompt.	空提示词不允许。请提供非空提示词。
+Empty response	空响应
+Empty search view should be focused after the toggle focus event: no results panel to focus on	切换焦点事件后，空搜索视图应获得焦点：没有结果面板可供聚焦
+EmptyPane	空窗格
+Enable Vim Mode	启用 Vim 模式
+Enable vim mode	启用 Vim 模式
+Ensure your Mistral account has credits	确保您的 Mistral 账户有余额
+Enter a URL…	键入 URL…
+Enter commit message	键入提交信息
+Enter the URL that you would like to fetch	键入您想要获取的 URL
+Enter the command you use to SSH into this server.	键入您用于 SSH 到此服务器的命令。
+Environment	环境
+Error	错误
+Error Text	错误文本
+Error creating DirectWriteTextSystem	创建直接写入文本系统时出错
+Error creating bitmap factory.	创建位图工厂时出错
+Error creating cstr	创建 cstr 时出错
+Error installing zed cli	安装 zed cli 时出错
+Error interacting with language model	语言模型交互错误
+Error retrieve windows version	获取 Windows 版本时出错
+Error submitting feedback	提交反馈失败
+Estimated New Token Count	预计新令牌数
+Everything up to date	一切都是最新的
+Exclude Files	排除文件
+Exclude Warnings	排除警告
+Excluded files should get opened, excluded dir should not get opened	排除的文件应被打开，排除的目录不应被打开
+Execute a command...	执行命令...
+Exit	退出
+Expand Selection	扩展选择
+Expand excerpt	展开摘录
+Expected no search panel to be active	预期没有搜索面板处于活动状态
+Experimental	实验功能
+Explore Extensions	探索扩展
+Extension Installed	已安装扩展
+Extension Loaded	扩展已加载
+Extension Uninstalled	已卸载扩展
+Extensions	扩展
+Failed on step call	步骤调用失败
+Failed to bind parameters	绑定参数失败
+Failed to blame "file.txt": failed to get blame for "file.txt"	追溯“file.txt”失败: 获取“file.txt”的追溯失败
+Failed to change branch	更改分支失败
+Failed to connect	连接失败
+Failed to create RELAXED_HEX_REGEX	创建 RELAXED_HEX_REGEX 失败
+Failed to create RELAXED_RGB_OR_HSL_REGEX	创建 RELAXED_RGB_OR_HSL_REGEX 失败
+Failed to create STRICT_HEX_REGEX	创建 STRICT_HEX_REGEX 失败
+Failed to create STRICT_RGB_OR_HSL_REGEX	创建 STRICT_RGB_OR_HSL_REGEX 失败
+Failed to create TRAILING_WHITESPACE_REGEX	创建 TRAILING_WHITESPACE_REGEX 失败
+Failed to create USERNAME_REGEX	创建 USERNAME_REGEX 失败
+Failed to create branch	创建分支失败
+Failed to create channel	创建频道失败
+Failed to generate title	生成标题失败
+Failed to get first word of last line	获取最后一行的第一个词失败
+Failed to get last line of output	获取输出的最后一行失败
+Failed to grant mic access	授予麦克风访问权限失败
+Failed to grant write access	授予写入权限失败
+Failed to hang up	挂断失败
+Failed to invite member	邀请成员失败
+Failed to join channel	加入频道失败
+Failed to join project	加入项目失败
+Failed to leave channel	离开频道失败
+Failed to load /etc/os-release, /usr/lib/os-release	加载 /etc/os-release, /usr/lib/os-release 失败
+Failed to load image content	加载图像内容失败
+Failed to load outline panel	加载大纲面板失败
+Failed to move channel	移动频道失败
+Failed to open Rust source file	打开 Rust 源文件失败
+Failed to open file	打开文件失败
+Failed to open path	打开路径失败
+Failed to parse row result	解析行结果失败
+Failed to query editor state	查询编辑器状态失败
+Failed to read branches	读取分支失败
+Failed to read collaboration panel from key value store	无法从键值存储中读取协作面板
+Failed to read credentials	读取凭证失败
+Failed to reconnect	重新连接失败
+Failed to remove contact	删除联系人失败
+Failed to remove member	移除成员失败
+Failed to respond to contact request	无法回复联系人请求
+Failed to run direnv. See logs for more info	运行 direnv 失败。请查看日志获取更多信息
+Failed to set channel visibility	设置频道可见性失败
+Failed to trash file	回收文件失败
+Failed to trash files	回收文件失败
+Failed to update role	更新角色失败
+Fake Project Search	假项目搜索
+Feature Upsell	功能推广
+Feedback failed to submit, see error log for details.	提交反馈失败，请查看错误日志了解详情。
+Fetch	获取
+Fetch updates from remote	从远程获取更新
+File	文件
+File Bug Report...	提交错误报告...
+File Finder	文件查找器
+File Scan	文件扫描
+File Types	文件类型
+Fill the fields below and hit enter to start using the assistant	填写以下字段并按回车键以开始使用助手
+Filter...	筛选
+Find	查找
+Find All References	查找所有引用
+Find In Project	在项目中查找
+Find all references	查找所有引用
+Find and replace	查找和替换
+Find in Folder…	在文件夹中查找…
+Find in Project	在项目中查找
+Finding references...	查找引用中...
+First search view should not have an updated query	第一个搜索视图不应有更新的查询
+First struct's row should be highlighted	第一个结构体的行应被高亮显示
+Fix Diagnostics	修复诊断
+Fix with Assistant	使用助手修复
+Fixed	固定
+Focus should be moved away from the first search view	焦点应移离第一个搜索视图
+Focus should be moved into query editor again after search view 2nd open in a row	连续第二次打开搜索视图后，焦点应再次移到查询编辑器
+Focus should be moved into query editor of the new window	焦点应移到新窗口的查询编辑器
+Fold Directory	折叠文件夹
+Folder	文件夹
+Font	字体
+Font Fallbacks	备用字体
+Font Family	字体
+Font Features	字体特性
+Font Size	字号
+Font Weight	字重
+Font family for UI elements.	界面元素使用的字体。
+Font size for UI elements.	界面元素使用的字号。
+Force Push	强制推送
+Format Buffer	格式化缓冲区
+Format Selections	格式化选择
+Formatting on typing	输入时格式化
+Forward	前进
+Free	免费版
+Free Usage Exceeded	免费使用已超出
+Free tier exceeded. Subscribe and add payment to continue using Zed LLMs. You'll be billed at cost for tokens used.	免费套餐已用完。订阅并添加付款以继续使用 Zed LLM。您将按使用的令牌成本计费。
+FullScreen	全屏
+General	常规
+General Settings	常规设置
+Generate	生成
+Generate Commit Message	生成提交信息
+Generate a concise 3-7 word title for this conversation, omitting punctuation. Go straight to the title, without any preamble and prefix like `Here's a concise suggestion:...` or `Title:`	为此对话生成一个简洁的 3-7 个单词的标题，省略标点符号。直接进入标题，不要有任何前言和前缀，如 `这是一个简洁的建议：...` 或 `标题：`
+Generating Commit...	正在生成提交...
+Generating…	生成中…
+Get Started	现在开始
+Get code actions	获取代码操作
+Get completion	获取补全
+Get declaration	获取声明
+Get definition	获取定义
+Get document highlights	获取文档高亮
+Get hover	获取悬停
+Get implementation	获取实现
+Get signature help	获取签名帮助
+Get type definition	获取类型定义
+Get up and running with Llama 3.3, Mistral, Gemma 2, and other large language models with Ollama.	使用 Ollama 快速上手 Llama 3.3、Mistral、Gemma 2 和其他大型语言模型。
+Getting center group	获取中心组
+Git Commit Message Generated	Git 提交信息已生成
+Git Committed	Git 已提交
+Git Diff Opened	已打开 Git 差异
+Git Fetched	Git 已提取
+Git Integration	Git 集成
+Git Panel	Git 面板
+Git Pulled	Git 已拉取
+Git Pushed	Git 已推送
+Git Uncommitted	Git 未提交
+GitHub Copilot Chat	GitHub Copilot 聊天
+GitLab Self-Hosted	GitLab 自托管
+Github release for copilot contained no assets	GitHub 发行版的 Copilot 不包含任何资源
+Give Feedback	提供反馈
+Give Feedback...	提供反馈...
+Globs to match against file paths to determine if a file is private.	使用通配符匹配私密文件路径。
+Go	转到
+Go Back	返回
+Go Forward	前进
+Go To Next Match	跳转到下一个匹配项
+Go To Previous Match	跳转到上一个匹配项
+Go support is built-in to Zed!	Zed 内置了 Go 支持！
+Go to Copilot Settings	前往 Copilot 设置
+Go to Declaration	转到声明
+Go to Definition	转到定义
+Go to File...	跳转到文件...
+Go to Implementation	跳转到实现
+Go to Line/Column	跳转到行/列
+Go to Line/Column...	跳转到行/列...
+Go to Symbol	跳转到符号
+Go to Symbol in Editor...	在编辑器中跳转到符号...
+Go to Symbol in Project	在项目中跳转到符号
+Go to Type Definition	转到类型定义
+Go to line modal should highlight a row, corresponding to the query	转到行模式应高亮与查询对应的行
+Go to message	前往消息
+Go to next hunk	跳转到下一个代码块
+Go to previous hunk	跳转到上一个代码块
+Got an UpdateGitStatusesJob for a repository that isn't in the snapshot	收到一个不在快照中的仓库的 UpdateGitStatusesJob
+Got instance handshake	收到实例握手
+Got wrong instance handshake value	收到错误的实例握手值
+Gracefully quitting the application . . .	优雅地退出应用程序 . . .
+Grammars	语法
+Grant Mic Access	授予麦克风访问权限
+Grant Write Access	授予写入权限
+Grant that user permissions according to this documentation:	根据此文档授予该用户权限：
+Guest	来宾
+Guides	辅助线
+Gutter	边缘
+Headline 1	标题 1
+Headline 2	标题 2
+Headline 3	标题 3
+Headline 4	标题 4
+Headline 5	标题 5
+Headline Sizes	标题大小
+Hello, Rust!	你好，Rust！
+Hello, world!	你好，世界！
+Help	帮助
+Here is a link https://zed.dev to zeds website	这是一个链接 https://zed.dev 到 zeds 网站
+Here is a link «https://zed.dev» to zeds website	这是一个链接 «https://zed.dev» 到 zeds 网站
+Hidden Text	隐藏文本
+Hide	隐藏
+Hide Inline Completions for All Files	隐藏所有文件的内联补全
+Hide Others	隐藏其他
+Hide Zed	隐藏 Zed
+Hide the values of variables in private files.	隐藏私密文件中的变量值。
+Highlighted text that does not match the buffer text	高亮文本与缓冲区文本不匹配
+Highlighting	高亮
+Hint Text	提示文本
+History	历史
+Horizontal	水平
+Hover Popover	悬浮提示
+I accept the Terms of Service	同意服务条款
+I've read and accept the terms of service	我已阅读并接受服务条款
+I've read it and accept it	我已阅读并接受
+Icon Theme	图标主题
+Icon Themes	图标主题
+Icon Themes…	图标主题…
+If the query is too large, the last row should be highlighted	如果查询过大，应高亮最后一行
+Ignored Text	忽略文本
+Image	图像
+Image Example	图像示例
+Image format not supported	不支持图像格式
+Image loaded from a local file	从本地文件加载的图像
+Image loaded from a remote resource	从远程资源加载的图像
+Image loaded from an asset	从资源加载的图像
+In order to use Zed AI, please read and accept our terms and conditions to continue:	为了使用 Zed AI，请阅读并接受我们的条款和条件以继续：
+Include Warnings	包括警告
+Included	包含
+Incoming Call Accepted	已接听
+Incoming Call Declined	已拒绝
+Incoming Call Notification	呼入通知
+Incompatible	不兼容
+Indentation	缩进
+Indexed Docs Providers	索引文件提供者
+Info Text	信息文本
+Initialize Repository	初始化仓库
+Initially opened go to line modal should not highlight any rows	初次打开转到行模式时不应高亮任何行
+Initially opened outline view should have no highlights	初始打开的大纲视图不应有高亮
+Inlay Hints	内联提示
+Inlay hints	内嵌提示
+Inline Assist	内联助手
+Inline Completions	内联完成
+Inline Diagnostics	内联诊断
+Inline Git Blame	内联 Git 追溯
+Insert diagnostics	插入诊断
+Install	安装
+Install Another Version...	安装其他版本...
+Install CLI	安装命令行工具
+Install Dev Extension	安装开发版扩展
+Install Icon Themes	安装图标主题
+Install Kernels	安装内核
+Install the CLI	在 CLI 中安装
+Installed	已安装
+Installing Zed update…	安装 Zed 更新中…
+Interface Language	界面语言
+Interrupt Generation	中止生成
+Interrupt Transform	中止转换
+Introducing: Claude Agent	介绍 Claude 智能体
+Invalid GitBranches call	无效 GitBranches 调用
+Invite Members	邀请成员
+Invite new contacts	邀请新联系人
+Invited	已邀请
+Invites	邀请
+It's read-only, but you can remove it from your default prompt.	只读，但您可以将其从默认提示中删除。
+Join channel	加入频道
+Join the Team	加入团队
+Jump To File	跳转到文件
+Just now	现在
+Kernel Docs	内核文档
+Kernel Status Changed	内核状态已更改
+Kernel restarting...	内核正在重启...
+Kernel shutdown	内核已关闭
+Kernel shutting down...	内核正在关闭...
+Key Bindings	键绑定
+Keybindings	快捷键
+Keymap	键位映射
+LLM provider is not configured.	LLM 提供商未配置。
+LLM provider requires accepting the Terms of Service.	LLM 提供商需要接受服务条款。
+Labels	标签
+Language Servers	语言服务器
+Languages	语言
+Languages & Tools	语言与工具
+Large Headline	大标题
+Large messages cached to optimize performance	大型消息已缓存以优化性能
+Layout	布局
+Layout Settings	布局设置
+Learn more	了解更多
+Learn more…	了解更多…
+Leave	离开
+Leave Call	离开通话
+Leave Channel	离开频道
+Light	浅色
+Line Height	行高
+Line Numbers	行号
+Link copied to clipboard	链接已复制到剪贴板
+Linked editing range	链接编辑范围
+Loading Summary…	加载摘要中…
+Loading credentials...	加载凭据中...
+Loading extensions...	加载扩展中...
+Loading models...	加载模型中...
+Loading outlines	加载大纲
+Local branches only	仅本地分支
+Log	日志
+Long Branch	长分支
+Long Repo	长仓库
+Long Repo & Branch	长仓库与分支
+MCP Servers	MCP 服务器
+Make Channel Private	将频道设为私有
+Make Channel Public	将频道设为公共
+Manage	管理
+Manage Members	管理成员
+Manage Subscription	管理订阅
+Markdown Preview	Markdown 预览
+Markdown Preview Opened	Markdown 预览已打开
+Match Case Sensitively	区分大小写
+Match Whole Words	全字匹配
+Match whole words	全词匹配
+Match with regex	正则匹配
+Max Monthly Spend Reached	最大月度支出已达到
+Maximized	最大化
+Maximum spending limit reached for this month. For more usage, increase your spending limit.	本月已达到最大支出限额。要获得更多使用量，请增加您的支出限额。
+Maybe row failed	可能行失败
+Medium Headline	中标题
+Member	成员
+Merge	合并
+Message Channel	消息频道
+Message has been deleted...	消息已被删除...
+Microphone Disabled	已禁用话筒
+Microphone Enabled	已启用话筒
+Migration never run	迁移从未运行
+Minimap	缩略图
+Minimize	最小化
+Missing Anthropic API Key	Anthropic API 密钥缺失
+Missing DeepSeek API Key	缺少 DeepSeek API 密钥
+Missing Google API Key	Google API 密钥缺失
+Missing Google API key	Google API 密钥缺失
+Missing Mistral API Key	缺少 Mistral API 密钥
+Missing OpenAI API Key	OpenAI API 密钥缺失
+Missing `toolchain` in payload	在有效载荷中缺少 `toolchain`
+Missing environment variable: ComSpec!	丢失环境变量：ComSpec！
+Missing environment variable: SYSTEMROOT!	丢失环境变量：SYSTEMROOT！
+Mistral's console	Mistral 的控制台
+Modal Editing	模式编辑
+Model Catalog	模型目录
+Model Request Limit Reached	模型请求限制已达到
+Model request limit reached. Upgrade to Zed Pro for more requests.	模型请求限制已达到。升级到 Zed Pro 以获得更多请求。
+Model request limit reached. Upgrade to usage-based billing for more requests.	模型请求限制已达到。升级到基于使用的计费以获得更多请求。
+Modified	已修改
+Modified Text	修改文本
+Modify stuff	修改内容
+More	更多
+More Info	更多信息
+Move Line Down	向下移动行
+Move Line Up	向上移动行
+Move this channel	移动此频道
+Multi buffer is still in the pane and has the unsaved buffer inside, so no save prompt should be shown	多缓冲区仍在窗格中并包含未保存的缓冲区，因此不应显示保存提示
+Multi buffer item should get be saved	多缓冲区项目应被保存
+Multi buffer itself should not be saved	多缓冲区本身不应被保存
+Multi buffer still has the unsaved buffer inside, so no save prompt should be shown	多缓冲区仍包含未保存的缓冲区，因此不应显示保存提示
+Must pass 1 or more paths as arguments	必须传递一个或多个路径作为参数
+Mute	静音
+Muted Text	静音文本
+Network	网络
+Never	从不
+New	新建
+New Chat	新聊天
+New File	新建文件
+New Folder	新建文件夹
+New From Summary	从摘要创建新线程
+New Prompt	新建提示词
+New Subchannel	新键子频道
+New Terminal	新建终端
+New Text Thread	新文本话题
+New Thread	新建线程
+New Window	新建窗口
+New messages	新消息
+New search in directory should have a filter that matches a certain directory	目录中新搜索应有一个匹配特定目录的过滤器
+New search in directory should have included dir entry path	目录中新搜索应包含目录条目路径
+New search in directory should not have any excluded files	目录中新搜索不应有任何排除的文件
+New search view should be open after `workspace::NewSearch` event	`workspace::NewSearch` 事件后应打开新搜索视图
+New search view should get the query from the text cursor was at during the event spawn (first search view's first result)	新搜索视图应从事件生成期间文本光标所在的位置获取查询（第一个搜索视图的第一个结果）
+New search view with the updated query should have new search results	具有更新查询的新搜索视图应有新的搜索结果
+New thread	新建线程
+New...	新建…
+New…	新建…
+Next Alternative	下一个替代方案
+Next Diagnostic	下一个诊断
+Next Hunk	下一个块
+Next Problem	下个问题
+No	否
+No Branch	无分支
+No Changes	没有更改
+No Git repositories	无 Git 仓库
+No LLM provider selected.	未选择 LLM 提供商。
+No OAuth token available	无可用的 OAuth 令牌
+No Remote Upstream	无远程上游
+No Repo	没有仓库
+No Repository	没有仓库
+No Results	无结果
+No SemanticDb, skipping project index	无 SemanticDb，跳过项目索引
+No active branch	无活动分支
+No active remote	无活动远端
+No active repository	无活动仓库
+No body found	无正文
+No changes	没有更改
+No changes in the workspace	该工作区中没有更改
+No changes to commit	无更改可提交
+No commit message	没有提交信息
+No diagnostics found	未找到诊断
+No extensions that match your search.	无匹配的扩展。
+No extensions.	无扩展。
+No git entry found	未找到 Git 条目
+No header found	无标题
+No image path found	未找到图像路径
+No installed extensions that match your search.	无匹配的已安装扩展。
+No installed extensions.	无已安装扩展。
+No kernel specs found	未找到内核规范
+No language model provider configured	没有配置语言模型提供者
+No matches	无匹配项
+No matches for query	无匹配项
+No model selected	无模型被选中
+No more items should be left in the pane	窗格中不应再有项目
+No more matches	没有更多匹配项
+No not installed extensions that match your search.	无匹配的未安装扩展。
+No not installed extensions.	无未安装扩展。
+No outlines available	无可用大纲
+No path or contents found for buffer	未找到缓冲区的路径或内容
+No placeholder text	没有占位符文本
+No position found	未找到位置
+No problems	无问题
+No problems in workspace	工作区无问题
+No projects.	无项目
+No prompts found matching your search.	无匹配您搜索的提示词。
+No prompts yet	无提示词
+No prompts.	无提示。
+No remote servers registered yet.	无远程服务器注册
+No repository found	未找到仓库
+No results found in this project for the provided query	在此项目中未找到提供的查询的结果
+No rows should be highlighted after outline view is cancelled and closed	取消并关闭大纲视图后不应有任何行被高亮显示
+No rows should be highlighted after outline view is confirmed and closed	确认并关闭大纲视图后不应有任何行被高亮显示
+No search results should be in the 2nd view yet, as we did not spawn a search for it	第二个视图中不应有搜索结果，因为我们没有为其生成搜索
+No selections should be initially	初始时不应有任何选择
+No such asset available	无此可用资源
+No such file or directory	无此文件或目录
+No tabs	无标签页
+No uncommitted changes	没有未提交的更改
+No workspaces found	未找到工作区
+No worktree found for ProjectPath	未找到 ProjectPath 的工作树
+No worktrees found	未找到工作树
+No, don't install it	否，不安装
+No, keep it	不，保留
+None	无
+Not Ahead or Behind	既不领先也不落后
+Not Installed	未安装
+Not Now	暂不
+Not an ssh project	不是一个 ssh 项目
+Note that having a subscription for another service like GitHub Copilot won't work.	请注意，拥有其他服务的订阅，如 GitHub Copilot，不会起作用。
+Nothing running	无运行中的内容
+Notification Panel	通知面板
+Notification store was dropped while loading notifications	通知存储在加载通知时被删除
+Notifications	通知
+OPENAI_API_KEY not set	OPENAI_API_KEY 未设置
+Off	关
+Offline	离线
+Ollama must be running with at least one model installed to use it in the assistant.	Ollama 必须运行并安装至少一个模型才能在助手中使用它。
+On	开
+On Last Window Closed	关闭最后一个窗口时
+On new search in directory, focus should be moved into query editor	在目录中新搜索时，焦点应移到查询编辑器
+Online	在线
+Only Search Open Files	仅搜索打开的文件
+Open	打开
+Open Application Menu	打开程序目录
+Open Channel Notes	打开频道笔记
+Open Chat	打开聊天
+Open Commit Modal	打开提交模态框
+Open Default Key Bindings	打开默认按键绑定
+Open Default Settings	打开默认设置
+Open Diff	打开差异
+Open File	打开文件
+Open File...	打开文件...
+Open Folder	打开文件夹
+Open Folder...	打开文件夹...
+Open History	打开历史记录
+Open Key Bindings	打开按键绑定
+Open Keymap	打开快捷键映射
+Open Keymap File	打开快捷键映射文件
+Open Local Folder	打开本地文件夹
+Open New Chat	打开新聊天
+Open Preview	打开预览
+Open Preview to the Side	在侧边打开预览
+Open Project Settings	打开项目设置
+Open Project Settings File	打开项目设置文件
+Open Pull Request	打开拉取请求
+Open Recent	最近打开
+Open Recent...	打开最近...
+Open Remote Folder	打开远程文件夹
+Open Remote...	打开远程...
+Open Settings	打开设置
+Open Settings File	打开设置文件
+Open Source License Attribution	开源许可证归属
+Open Zed Log	打开 Zed 日志
+Open a directory first	请先打开一个目录
+Open a file or project to get started.	打开文件或项目以开始。
+Open a project	打开项目
+Open channel chat	打开频道聊天
+Open channel notes	打开频道笔记
+Open diff	打开差异
+Open in Buffer	在缓冲区中打开
+Open in Default App	在默认应用中打开
+Open in Terminal	在终端中打开
+Open keymap file	打开按键映射文件
+Open permalink	打开永久链接
+Open recent project	打开最近的项目
+Open settings file	打开设置文件
+Open shared screen	打开共享屏幕
+Opening images from remote is not supported	不支持从远程打开图像
+Open…	打开…
+Out of Tokens	超出令牌
+Outline Panel	大纲面板
+Overview	概述
+Overwrite	覆盖
+Pane	窗格
+Pane Group Child was neither a pane group or a pane	窗格组子项既不是窗格组也不是窗格
+Pane Modifiers	窗格修饰键
+Pane Split Direction	窗格拆分方向
+Pane not found	未找到页面
+Panels	面板
+Parsing remaining sql	解析剩余的 SQL
+Participant Invited	参与者受邀
+Paste	粘贴
+Paste this code into GitHub after clicking the button below.	在单击下面的按钮后将此代码粘贴到 GitHub 中。
+Paste your API key below and hit enter to start using the assistant	在下方粘贴您的 API 密钥并按回车键以开始使用助手
+Path not found	路径未找到
+Payment required to use this language model. Please upgrade your account.	使用此语言模型需要付款。请升级您的账户。
+Pending ToS Clicked	待处理的服务条款点击
+Pin Active Outline	固定活动大纲
+Pin Tab	固定标签
+Placeholder Text	占位符文本
+Plain Text	纯文本
+Platform<LinuxPlatform>::path_for_auxiliary_executable is not implemented yet	Platform<LinuxPlatform>::path_for_auxiliary_executable 尚未实现
+Please check your internet connection and try again.	请检查您的互联网连接并重试。
+Please read and accept our terms and conditions to continue.	请阅读并接受我们的条款和条件以继续。
+Please restart Zed to Collaborate	请重新启动 Zed 以进行协作
+Please update Zed to Collaborate	请更新 Zed 以进行协作
+Predict Edit at Cursor	在光标处预测编辑
+Preparing insertion	准备插入
+Prerequisites	先决条件
+Press	按
+Preview	预览
+Preview Channel	预览通道
+Preview Markdown	预览 Markdown
+Preview Tabs	预览标签页
+Previous Alternative	上一个替代方案
+Previous Hunk	上一个块
+Previous Problem	上个问题
+Privacy	隐私
+Privacy Settings	隐私设置
+Private Files	私密文件
+Pro	专业版
+Project	项目
+Project Diagnostics	项目诊断
+Project Diagnostics Opened	项目诊断已打开
+Project Diff	项目差异
+Project Diff Opened	已打开项目差异
+Project Index (Debug)	项目索引 (调试)
+Project Name	项目名称
+Project Panel	项目面板
+Project Search	项目搜索
+Project Search Opened	项目搜索已打开
+Project Settings	项目设置
+Project Shared	项目已共享
+Project Shared Notification	项目共享通知
+Project Unshared	项目已取消共享
+Project diff	项目差异
+Project item at stored path was not a buffer	项目中存储的路径不是缓冲区
+Project search should take the query from the buffer search bar since it got focused and had a query inside	项目搜索应从缓冲区搜索栏获取查询，因为它获得了焦点并且里面有查询
+Project search view expected to appear after new search event trigger	项目搜索视图预期在新搜索事件触发后出现
+ProjectDiff	项目差异
+Prompt Library	提示词库
+Prompt Usage	提示使用
+Prompt template overrides directory removed. Restoring built-in prompt templates.	提示模板覆盖目录已删除。恢复内置提示模板。
+Provide an email address if you want us to be able to reply.	如果您想我们回复请提供电子邮件地址。
+Public	公共
+Public channels must have public parents	公共频道必须有公共父级
+Publish	发布
+Publish Branch	发布分支
+Publish branch to remote	将分支发布到远程
+Pull	拉取
+Push	推送
+Push committed changes to remote	将已提交的更改推送到远程
+Python Env	Python 环境
+Python support is built-in to Zed!	Zed 内置了 Python 支持！
+Query should be updated to first search result after search view 2nd open in a row	连续第二次打开搜索视图后，查询应更新为第一个搜索结果
+Queues are inserted when build is called. This should always succeed	在调用 build 时插入队列。这应该总是成功的
+Quit	退出
+Quit Zed	退出Zed
+Quoted selection	引用选择
+REPL Menu	REPL 菜单
+REPL Output	REPL 输出
+Rate Completions	速率补全
+Re-publish branch to remote	重新将分支发布到远程
+React support is built-in to Zed!	Zed 内置了 React 支持！
+Read Terms of Service	阅读服务条款
+Read more…	阅读更多…
+Ready to submit your feedback?	准备提交您的反馈？
+Recent	最近
+Recent Branches	最近的分支
+Recent Projects	最近的项目
+Recent Threads:	最近的线程:
+Recently Opened	最近打开
+Recently opened projects will show up here	最近打开的项目将显示在这里
+Reconnect	重新连接
+Redact Private Values	隐藏私密值
+Redo	重做
+Regenerate Title	重新生成标题
+Regenerate Transformation	重新生成转换
+Region	区域
+Reinstall Copilot	重装 Copilot
+Relative	相对
+Relative Line Numbers	相对行号
+Reloading images from remote is not supported	不支持从远程重新加载图像
+Remote	远程
+Remote Project	远程项目
+Remote Projects (beta)	远程项目（测试版）
+Remote status unknown	远程状态未知
+Remote up to date	远程已更新
+Remove	删除
+Remove All Context	移除所有上下文
+Remove Contact	移除联系人
+Remove Context	移除上下文
+Remove Server	删除服务器
+Remove from Default Prompt	从默认提示词删除
+Remove from Project	从项目中移除
+Rename	重命名
+Rename Symbol	重命名符号
+Rename not supported	不支持重命名
+Reopened modal should not highlight any rows	重新打开模式时不应高亮任何行
+Reopened outline view should have no highlights	重新打开的大纲视图不应有高亮显示
+Replace	替换
+Replace All Matches	替换所有匹配项
+Replace Next Match	替换下一个匹配项
+Replace in project…	在项目中替换…
+Replace with…	替换为…
+Reply	回复
+Repo paths must be relative	仓库路径必须是相对路径
+Repository	仓库
+Republish	重新发布
+Request Feature...	请求功能...
+Requests	请求
+Required argument	需要参数
+Reset	重置
+Reset All Zoom	重置所有缩放
+Reset Zoom	重置缩放
+Reset key	重置密钥
+Reset to Default	恢复默认值
+Resources	资源
+Respond only with OK, nothing else.	仅回复 OK，别无其他。
+Restart	重启
+Restart Generation	重新生成
+Restart Kernel	重启内核
+Restart Transform	重新转换
+Restore	丢弃
+Restore File	丢弃更改
+Restore Hunk	丢弃块
+Restore On Startup	启动时恢复
+Restore Tracked Files	丢弃追踪文件
+Restore Unsaved Buffers	恢复未保存的内容
+Restricted Mode	受限模式
+Results of the first search view should not update too	第一个搜索视图的结果也不应更新
+Results should be unchanged after search view 2nd open in a row	连续第二次打开搜索视图后，结果应保持不变
+Reveal In Project Panel	在项目面板中显示
+Reveal in File Manager	在文件管理器中显示
+Reveal in Finder	在 Finder 中显示
+Rules…	规则…
+Run	运行
+Run Line	运行行
+Run Selection	运行选择
+Run local LLMs like Llama, Phi, and Qwen.	运行本地LLM，如Llama、Phi和Qwen。
+Rust support is built-in to Zed!	Zed 内置了 Rust 支持！
+SHELL environment variable is not assigned so we can't source login environment variables	SHELL 环境变量未分配，因此我们无法获取登录环境变量
+Save	保存
+Save All	保存全部
+Save As…	另存为…
+Save File	保存文件
+Save all	全部保存
+Saving items	保存项目
+Scoped Settings	特定范围设置
+Screen	屏幕
+Screen Share Disabled	禁用屏幕共享
+Screen Share Enabled	启用屏幕共享
+Scrollbar	滚动条
+Scrolling	滚动
+Search	搜索
+Search & Files	搜索与文件
+Search All Files	搜索所有文件
+Search Inside	搜索内部
+Search Project	搜索项目
+Search Settings	搜索设置
+Search Symbols	搜索符号
+Search all files…	搜索所有文件…
+Search buffer symbols...	搜索缓冲区符号...
+Search collaborator by username...	使用用户名搜索协作者...
+Search extensions...	搜索扩展...
+Search files…	搜索文件…
+Search folders…	搜索文件夹…
+Search for new contact	搜索新联系人
+Search project files...	搜索项目文件...
+Search settings…	搜索设置…
+Search threads…	搜索线程…
+Search view expected to appear after new search event trigger	触发新搜索事件后，预期搜索视图会出现
+Search view expected to appear after new search in directory event trigger	触发目录中新搜索事件后，预期搜索视图会出现
+Search view results should match the query	搜索视图结果应与查询匹配
+Search view should be focused after mismatching query had been used in search	使用不匹配查询进行搜索后，搜索视图应获得焦点
+Search view should be focused after the new search view is activated	新搜索视图激活后，搜索视图应获得焦点
+Search view with matching query should still have its results editor focused after the toggle focus event	切换焦点事件后，匹配查询的搜索视图应仍然聚焦在结果编辑器上
+Search view with matching query should switch focus to the results editor after the toggle focus event	切换焦点事件后，匹配查询的搜索视图应将焦点切换到结果编辑器
+Search view with mismatching query should be focused after search results are available	搜索结果可用后，不匹配查询的搜索视图应获得焦点
+Search view with mismatching query should be focused after the toggle focus event: still no results panel to focus on	切换焦点事件后，不匹配查询的搜索视图应获得焦点：仍然没有结果面板可供聚焦
+Search...	搜索...
+Searching…	搜索中…
+Search…	搜索…
+Second step call	第二次步骤调用
+Second struct's rows should be highlighted	第二个结构体的行应被高亮显示
+Secret Access Key	秘密访问密钥
+Security	安全
+See Docs	查看文档
+See docs	查看文档
+Select All	全选
+Select All Matches	全选
+Select All Occurrences	选择所有匹配项
+Select Icon Theme...	选择图标主题...
+Select Kernel	选择内核
+Select Language	选择语言
+Select Next Match	选择下一个
+Select Next Occurrence	选择下一个出现
+Select Next Sibling	选择下一个同级项
+Select Previous Match	选择上一个
+Select Previous Occurrence	选择上一个匹配项
+Select Previous Sibling	选择上一个同级项
+Select Theme...	选择主题...
+Select a base keymap...	选择基础键盘映射
+Select a channel to chat in.	选择要聊天的频道。
+Select a command...	选择一个命令...
+Select a kernel...	选择内核...
+Select a language…	搜索语言…
+Select a model...	选择模型...
+Select a repository	选择仓库
+Select a toolchain…	选择工具链…
+Select branch...	选择分支...
+Select extension version...	选择扩展版本...
+Select the display language. Restart Zed to refresh all menus.	选择界面显示语言。重启 Zed 可刷新所有菜单。
+Select the models you would like access to:	选择您想要访问的模型：
+Selected Text	选中文本
+Selection	选择
+Selection Controls	选择控制
+Selection Menu	选择菜单
+Send	发送
+Send Crash Reports	发送崩溃报告
+Send Telemetry	发送遥测
+Send debug information like crash reports.	发送崩溃报告等调试信息。
+Services	服务
+Set Menus Example	设置菜单示例
+Settings	设置
+Settings Changed	设置已更改
+Settings Profiles	设置配置文件
+Settings file must have a location	设置文件必须有一个位置
+Share Screen	共享屏幕
+Share Training Data	共享训练数据
+Sharing Screen Failed	屏幕共享失败
+Shell support is built-in to Zed!	Zed 内置了 Shell 支持！
+Short Branch & Repo	简短分支与仓库
+Should activate the only remaining item in the pane	应激活窗格中唯一剩下的项目
+Should again preserve the selection after another SelectNext call	在另一次调用 SelectNext 后应再次保留选择
+Should be in the same dirty project after cancelling	取消后应处于同一个脏项目中
+Should have a new change shown in the beginning, and the old text shown as deleted text afterwards	在开始时应显示新更改，并在之后显示旧文本作为删除的文本
+Should have an active editor	需要有一个活动编辑器
+Should have handled 'allow_concurrent_runs && use_new_terminal' case above	应已处理“允许并发运行且使用新终端”情况
+Should have no changes after opening the diff on no git changes	在没有 git 更改的情况下打开差异后不应有更改
+Should have no multi buffer left in the pane	窗格中不应剩下多缓冲区
+Should have no pending prompt after cancelling	取消后不应有未处理的提示
+Should have no pending prompt on dirty project before opening the new recent project	在打开新的最近项目之前，不应有未处理的提示
+Should have only the multi buffer left in the pane	窗格中应只剩下多缓冲区
+Should not fail closing the singleton buffer	不应关闭单例缓冲区失败
+Should open an editor for Rust source file	需要为 Rust 源文件打开一个编辑器
+Should place the initial editor selection on the corresponding search result	应将初始编辑器选择放置在相应的搜索结果上
+Should remove the modal after selecting new recent project	选择新的最近项目后应移除模态框
+Should select the dirty singleton buffer in the pane	应在窗格中选择脏的单例缓冲区
+Should select the multi buffer in the pane	应在窗格中选择多缓冲区
+Should still have the initial caret position after SelectNext calls	在调用 SelectNext 后应仍然保持初始插入符位置
+Show	显示
+Show All	全部显示
+Show Edit Predictions For	显示编辑预测
+Show Inline Completions for All Files	显示所有文件的内联补全
+Show Predict Edits For	显示预测编辑
+Show Symbol Outline	显示符号大纲
+Show Welcome	显示欢迎页
+Show all extensions	显示所有扩展
+Show installed extensions	显示已安装扩展
+Show not installed extensions	显示未安装扩展
+Shrink Selection	收缩选择
+Shut Down Kernel	关闭内核
+Shut Down all Kernels	关闭所有内核
+Sign In	登录
+Sign Out	登出
+Sign in	登录
+Sign in to GitHub Copilot	登录 GitHub Copilot
+Sign in to enable collaboration.	登录以启用协作。
+Sign in to start using Github Copilot Chat.	登录以开始使用 Github Copilot 聊天。
+Sign in to use	登录使用
+Sign in to view notifications.	登录以查看通知。
+Signature Help	签名帮助
+Signing in to Copilot...	登录 Copilot 中...
+Signing out of GitHub Copilot Chat is currently not supported.	登出 GitHub Copilot 聊天目前不受支持。
+Skip	跳过
+Slash Commands	斜杠命令
+Small Headline	小标题
+Snippets	片段
+Spawn Task	生成任务
+Spawn task	生成任务
+Spend Limit Updated	提高限额
+Split Down	向下拆分
+Split Left	向左拆分
+Split Options	拆分选项
+Split Pane	分割窗格
+Split Right	向右拆分
+Split Up	向上拆分
+Stage	暂存
+Stage All	全部暂存
+Stage File	暂存更改
+Stage Hunk	暂存块
+Stage all changes	暂存所有更改
+Stage all triggered	暂存所有触发
+Stage and go to next hunk	暂存并跳转到下一个代码块
+Start Debugger	开始调试
+Start New Thread	开始新线程
+Start Trial	开始试用
+Start by	首先
+Starting Copilot...	Copilot 启动中...
+Statement step returned SQLITE_MISUSE	语句步骤返回 SQLITE_MISUSE
+Status Bar	状态栏
+Status of git repositories updated. Regenerating blame data...	git 仓库状态已更新。重新生成追溯数据...
+Stay in Restricted Mode	保持受限模式
+Step Into	单步进入
+Step Out	单步跳出
+Step Over	单步跳过
+Step returned error code and last error failed to catch it	步骤返回错误代码且最后一个错误未能捕获
+Still signing into Copilot...	仍在登录 Copilot...
+Stop Sharing Screen	停止共享屏幕
+Stored serialized item kind is incorrect	存储的序列化项目类型不正确
+Submit	提交
+Submit feedback to the Zed team.	提交反馈给 Zed 团队。
+Submitting...	提交中...
+Subscribe	订阅
+Subscribe on GitHub	在 GitHub 上订阅
+Subtle	微妙
+Success Text	成功文本
+Successfully rebased	成功变基
+Successfully unmounted the disk image	成功卸载磁盘映像
+Suggest Edits	建议编辑
+Suggest Edits needs a file to edit	建议编辑需要一个文件进行编辑
+Suggested Context	建议上下文
+Supermaven initializing	Supermaven 初始化中
+Supermaven is ready	Supermaven 已准备就绪
+Supermaven needs activation	Supermaven 需要激活
+Switch Branch	切换分支
+Switch Model	切换模型
+Switch active repository	切换活动仓库
+Synchronized with remotes	与远程同步
+System	跟随系统
+System role should never occur here	系统角色不应出现在此处
+System:	系统：
+Tab Bar	标签栏
+Tab Settings	标签页设置
+Telemetry Diagnostics	遥测诊断
+Telemetry Log	遥测日志
+Telemetry Metrics	遥测指标
+Terminal	终端
+Terminal Panel	终端面板
+Terms and Conditions	条款和条件
+Terms of Service	服务条款
+Test	测试
+Text	文本
+Text Colors	文本颜色
+Text Rendering	文本渲染
+The Copilot Chat API returned a response with no choices, but hadn't finished the message yet. Please try again.	Copilot 聊天 API 返回的响应没有选择，但尚未完成消息。请重试。
+The Copilot Chat API returned a response with no delta content	Copilot 聊天 API 返回的响应没有增量内容
+The Copilot Chat API returned a response with no message content	Copilot 聊天 API 返回的响应没有消息内容
+The displayed name of this project. If left empty, the root directory name will be displayed.	项目的显示名称。留空时显示根目录名。
+The editor for what's next	下一代编辑器
+The final message must be from the user. To provide a system prompt, you must provide the system prompt followed by a user prompt.	最终消息必须来自用户。要提供系统提示，您必须提供系统提示，然后是用户提示。
+The multi buffer containing the unsaved buffer should still be dirty	包含未保存缓冲区的多缓冲区应仍然是脏的
+The number of query embeddings does not match the number of queries	查询嵌入的数量与查询数量不匹配
+Theme	主题
+Theme Mode	主题模式
+Theme Preview	主题预览
+Themes	主题
+Themes…	主题…
+There are still conflicts. You must stage these before committing	仍然存在冲突。在提交之前，您必须暂存这些更改。
+This Buffer	此缓冲区
+This buffer	此缓冲区
+This does not contain a pull request	不包含拉取请求
+This file has been deleted on disk since you started editing it. Do you want to recreate it?	自您开始编辑以来，此文件在磁盘上已被删除。您要重新创建它吗？
+This file has changed on disk since you started editing it. Do you want to overwrite it?	自您开始编辑以来，此文件在磁盘上已更改。您要覆盖它吗？
+This file is excluded.	此文件已排除。
+This is a longer piece of text that should wrap to multiple lines. It demonstrates how text behaves when it exceeds the width of its container.	这是一段较长的文本，应换行到多行。它展示了文本在超出其容器宽度时的行为。
+This is a test	这是一个测试
+This item takes you to the settings where you can specify files that will never be captured by any edit prediction model. You can list both specific file extensions and individual file names.	此项将带您进入设置，您可以在其中指定任何编辑预测模型永远不会捕获的文件。您可以列出特定的文件扩展名和单个文件名。
+This project has no folders open.	该项目没有打开的文件夹。
+This user has not yet signed the CLA at https://zed.dev/cla.	此用户尚未在 https://zed.dev/cla 签署 CLA。
+This view lets you preview a range of UI elements across a theme. Use it for testing out changes to the theme.	此视图允许您预览主题中的一系列 UI 元素。用于测试主题的更改。
+Thread	线程
+Title Bar	标题栏
+TitleEditor	标题编辑器
+To get your first model, try running	要获取您的第一个模型，请尝试运行
+To include files, type /file or /tab in your prompt.	要包含文件，请在提示中输入 /file 或 /tab。
+To make a channel private, all of its subchannels must be private.	为了使频道私有，其所有子频道必须是私有的。
+To make a channel public, its parent channel must be public.	为了使频道公开，其父频道必须是公开的。
+To start using Zed AI, please read and accept the	要使用 Zed AI，请阅读并接受
+To start using the agent, configure at least one LLM provider.	要开始使用代理，请至少配置一个 LLM 提供商。
+To use DeepSeek in Zed, you need an API key:	要在 Zed 中使用 DeepSeek，您需要一个 API 密钥：
+To use LM Studio as a provider for Zed assistant, it needs to be running with at least one model downloaded.	要将 LM Studio 用作 Zed 助手的提供者，它需要至少下载一个模型并运行。
+To use Zed's assistant with Anthropic, you need to add an API key. Follow these steps:	为了使用 Zed 的助手与 Anthropic，您需要添加一个 API 密钥。请按照以下步骤操作：
+To use Zed's assistant with Bedrock, you need to add the Access Key ID, Secret Access Key and AWS Region. Follow these steps:	要使用 Zed 的助手与 Bedrock，您需要添加访问密钥 ID、秘密访问密钥和 AWS 区域。请按照以下步骤操作：
+To use Zed's assistant with GitHub Copilot, you need to be logged in to GitHub. Note that your GitHub account must have an active Copilot Chat subscription.	要使用 Zed 的助手与 GitHub Copilot，您需要登录到 GitHub。请注意，您的 GitHub 帐户必须有一个活动的 Copilot 聊天订阅。
+To use Zed's assistant with Google AI, you need to add an API key. Follow these steps:	为了使用 Zed 的助手与 Google AI，您需要添加一个 API 密钥。请按照以下步骤操作：
+To use Zed's assistant with Mistral, you need to add an API key. Follow these steps:	要使用 Zed 的助手与 Mistral，您需要添加一个 API 密钥。请按照以下步骤操作：
+To use Zed's assistant with OpenAI, you need to add an API key. Follow these steps:	为了使用 Zed 的助手与 OpenAI，您需要添加一个 API 密钥。请按照以下步骤操作：
+Today	今天
+Toggle Agent Menu	切换代理菜单
+Toggle All Docks	切换所有停靠栏
+Toggle Assistant Menu	切换助手菜单
+Toggle Bottom Dock	切换底部面板
+Toggle Breakpoint	切换断点
+Toggle Excerpt Fold	切换摘录折叠
+Toggle Filters	切换过滤器
+Toggle GPUI Inspector	切换 GPUI 检查器
+Toggle Left Dock	切换左侧面板
+Toggle Line Comment	切换行注释
+Toggle Panel Menu	切换面板菜单
+Toggle Replace	切换替换
+Toggle Right Dock	切换右侧面板
+Toggle Search Selection	切换搜索选择
+Toggle Staged	切换暂存状态
+Toggle User Menu	切换用户菜单
+Toggle message role	切换消息角色
+Token limit is close to exhaustion	令牌限制即将耗尽
+Token limit reached	已达到令牌限制
+Tokens Used by Inline Assistant	令牌使用情况
+Tokens used	令牌使用情况
+Tool is not used	工具未使用
+Toolbar	工具栏
+Tools	工具
+Tracked	追踪
+Transform	转换
+Trash	回收
+Trash File	回收
+Trash Untracked Files	回收未追踪文件
+Trash these files?	回收这些文件？
+Troubleshoot and Quit	排除故障并退出
+Trust All Projects By Default	默认信任所有项目
+Try Pro	试用专业版
+Try Zed Pro for free for 14 days - no credit card required.	免费试用 Zed Pro 14 天 - 无需信用卡。
+Try Zed Pro for higher limits, a wider range of models, and more.	试用 Zed Pro 以享受更高的限制、更广泛的模型选择等更多功能。
+Type / to insert via keyboard	输入 / 以通过键盘插入
+Type a path...	键入路径...
+Typescript support is built-in to Zed!	Zed 内置了 Typescript 支持！
+Typography	排版
+UI Font	界面字体
+UI Font Family	UI 字体家族
+UI Font Size	UI 字体大小
+UI Font Weight	UI 字体宽度
+URL has no host	链接没有主机
+Unable to authorize with Copilot. Please make sure that you have an active Copilot and Copilot Chat subscription.	无法授权 Copilot。请确保您有有效的 Copilot 和 Copilot 聊天订阅。
+Unable to create instance sync event	无法创建实例同步事件
+Unable to init GPU context	无法初始化 GPU 上下文
+Unable to initialize a git repository	无法初始化 git 仓库
+Unable to parse Ollama tag listing	无法解析 Ollama 标签列表
+Unable to parse chat response	无法解析聊天响应
+Unable to pull response	无法获取响应
+Uncomitting will replace the current commit message with the previous commit's message	撤销提交操作将用上一次的提交信息替换当前的提交信息。
+Uncommit	撤销
+Uncommitted Changes	未提交的更改
+Undo	撤回
+Unexpected project panel selected entry path	意外的项目面板选定条目路径
+Unexpected project panel selected worktree path	意外的项目面板选定工作树路径
+Unfold Directory	展开文件夹
+Uninstall	卸载
+Unknown	未知
+Unknown Upstream	未知的上游
+Unknown buffer	未知缓冲区
+Unknown notification kind	未知通知类型
+Unknown status	未知状态
+Unpin Outline	取消固定大纲
+Unpin Tab	取消固定标签
+Unstage	取消暂存
+Unstage All	全部取消暂存
+Unstage File	取消暂存更改
+Unstage Hunk	取消暂存块
+Unstage all changes	取消暂存所有更改
+Unstage all triggered	取消暂存所有触发
+Unstage and go to next hunk	取消暂存并跳转到下一个代码块
+Unstaged	未暂存
+Unsupported GPU	不支持的显卡
+Unsupported media type	不支持的媒体类型
+Untitled	未命名
+Untracked	未追踪
+Update	更新
+Update Monthly Spend Limit	提高月度支出限额
+Update excerpts	更新摘录
+Updated buffers. Regenerating blame data...	更新缓冲区。重新生成追溯数据...
+Updating	正在更新
+Updating workspace	更新工作区
+Updating...	更新中...
+Upgrade	升级
+Upgrade to Pro	升级至专业版
+Upgrade to Zed Pro	升级到 Zed Pro
+Upgrade to usage-based billing	升级到基于使用的计费
+Uppercase Repo	大写仓库
+Upstream is ahead of local branch	上游领先于本地分支
+Upstream is gone	上游不见了
+Upstream matches local branch	上游匹配本地分支
+Use Copilot	使用 Copilot
+Use GitHub Copilot in Zed.	在 Zed 中使用 GitHub Copilot。
+Use Regular Expressions	使用正则表达式
+Use Supermaven	使用 Supermaven
+Use System Path Prompts	使用系统文件对话框
+Use System Prompts	使用系统提示
+Use WindowControl::new_close() for close control.	使用 WindowControl::new_close() 以获取关闭控件。
+Use Zed AI to access hosted language models.	使用 Zed AI 访问托管语言模型。
+Use native OS dialogs for 'Open' and 'Save As'.	打开和另存为时使用系统原生对话框。
+Use native OS dialogs for confirmations.	使用系统原生对话框确认操作。
+Use your own API keys or enable usage-based billing once you hit the cap.	使用您自己的 API 密钥或启用基于使用的计费，当达到上限时。
+User	用户
+User Settings	用户设置
+User:	用户
+Using Copilot requires an active subscription on GitHub.	使用 Copilot 需要在 GitHub 上订阅。
+Valid timezone offset	有效时区偏移
+Version Control	版本控制
+Vertical	垂直
+View	视图
+View All	查看全部
+View All Past Threads	查看所有过去的线程
+View Dependency Licenses	查看依赖项许可
+View Details	查看详情
+View Documentation	查看文档
+View Icon Theme Docs	查看图标主题文档
+View Log	查看日志
+View Release Notes Locally	本地查看版本说明
+View Server Extensions	查看服务器扩展
+View Server Options	查看服务器选项
+View Sessions	查看会话
+View Settings	查看设置
+View Telemetry	查看遥测
+View docs	查看文档
+View the release notes	查看发行说明
+Vim Mode	Vim 模式
+Vim Mode Toggled	已切换 Vim 模式
+Vim support is built-in to Zed!	Zed 内置了 Vim 支持！
+Visible context menu should always render.	可见的上下文菜单应始终呈现。
+Waiting for connection...	等待连接...
+Warning Text	警告文本
+We've already uploaded this crash	我们已经上传了这个崩溃
+Welcome	欢迎
+Welcome to Zed	欢迎来到 Zed
+Welcome to the Agent Panel	欢迎来到代理面板
+What to do when the last window is closed.	选择关闭最后一个窗口后的行为。
+What to do when using the 'close active item' action with no tabs.	没有标签页时，执行“关闭当前项”所采取的操作。
+What to restore from the previous session when opening Zed.	选择启动 Zed 时要恢复的上次会话内容。
+When Closing With No Tabs	没有标签页时执行关闭操作
+When going into too large point, should go to the end of the text	当转到过大的位置时，应转到文本末尾
+When opening Zed, avoid Restricted Mode by auto-trusting all projects, enabling use of all features without having to give permission to each new project.	启动时自动信任所有项目并启用全部功能，跳过受限模式和新项目授权提示。
+When opening the excerpt, should navigate to the place corresponding the outline entry	打开摘录时，应导航到与大纲条目对应的位置
+Where would you like to initialize this git repository?	您想在哪初始化此 git 仓库？
+Whether or not to automatically check for updates.	自动检查更新。
+Whether or not to restore unsaved buffers on restart.	重启时恢复未保存的编辑内容。
+Window	窗口
+Window & Layout	窗口与布局
+Window State did not have a valid string	窗口状态没有有效的字符串
+Windowed	窗口化
+Windows is not supported yet	尚未支持 Windows
+With one dirty item from the multi buffer not being in the pane, a save prompt should be shown	多缓冲区中的一个脏项目不在窗格中时，应显示保存提示
+Work with your team in realtime with collaborative editing, voice, shared notes and more.	通过协作编辑、语音、共享笔记等实时与团队合作。
+Workspace Restoration	工作区恢复
+Workspace entries should not change after opening excluded files and directories paths	打开排除的文件和目录路径后，工作区条目不应更改
+Workspace should have two items	工作区应有两个条目
+Worktree is not local	工作树不是本地的
+World	世界
+Wrapping	自动换行
+Wrapping Text	换行文本
+Write queue unexpectedly closed	写入队列意外关闭
+XLarge Headline	超大标题
+XSmall Headline	超小标题
+Yes	是
+Yes, Submit!	是，提交！
+Yes, install extension	是，安装扩展
+Yes, remove it	是，删除
+Yesterday	昨天
+You	您
+You accepted	您接受了
+You can also toggle Vim Mode via the command palette or Editor Controls menu.	您还可以通过命令面板或编辑器控件菜单切换 Vim 模式。
+You can enable Copilot in your settings.	您可以在设置中启用 Copilot。
+You can update your settings or sign out from the Copilot menu in the status bar.	您可以从状态栏中的 Copilot 菜单更新设置或注销。
+You can use markdown to organize your feedback with code and links.	您可以使用 Markdown 来组织您的反馈，包括代码和链接。
+You cannot move a channel into a different root channel	您不能将频道移动到不同的根频道
+You cannot move a channel into itself	您不能将频道移动到自身
+You declined	您拒绝了
+You do not have write access to this project	您没有对此项目的写入权限
+You don't have any past threads yet.	您还没有任何过去的线程。
+You have basic access to models from Anthropic through the Zed AI Free plan.	您可以通过 Zed AI 免费计划基本访问来自 Anthropic 的模型。
+You have full access to Zed's hosted LLMs, which include models from Anthropic, OpenAI, and Google. They come with faster speeds and higher limits through Zed Pro.	您可以完全访问 Zed 托管的 LLMs，包括来自 Anthropic、OpenAI 和 Google 的模型。通过 Zed Pro，它们具有更快的速度和更高的限制。
+You have no notifications.	您没有通知。
+You have reached your maximum monthly spend. Increase your spend limit to continue using Zed LLMs.	您已达到最大月度支出。增加支出限制以继续使用 Zed LLM。
+You have signed out of Copilot. Please sign in to Copilot and try again.	您已退出 Copilot。请登录 Copilot 并重试。
+You must have an active GitHub Copilot subscription.	您必须有一个活跃的 GitHub Copilot 订阅。
+You must resolve conflicts before committing	提交前必须解决冲突
+You're in Restricted Mode	当前处于受限模式
+Your connection to the remote project has been lost.	您与远程项目的连接已断开。
+Zed AI is here! Get started by signing in →	Zed AI 已上线！登录以开始 →
+Zed Editor Dev Instance Running	Zed 编辑器开发实例正在运行
+Zed Editor Nightly Instance Running	Zed 编辑器夜间实例正在运行
+Zed Editor Preview Instance Running	Zed 编辑器预览实例正在运行
+Zed Editor Stable Instance Running	Zed 编辑器稳定实例正在运行
+Zed LLM Usage	Zed LLM 使用情况
+Zed Predict	Zed 预测
+Zed Pro	Zed 专业版
+Zed Repository	Zed 代码仓库
+Zed automatically detects if your project is open-source. This setting is only applicable in such cases.	Zed 会自动检测您的项目是否为开源项目。此设置仅适用于这种情况。
+Zed comes with basic Git support. More Git features are coming in the future.	Zed 自带基本的 Git 支持。未来会有更多 Git 功能。
+Zed failed to launch	Zed 启动失败
+Zed semantic index example	Zed 语义索引示例
+Zed supports linking to a source line on GitHub and others.	Zed 支持在 GitHub 等网站上链接到源代码行。
+Zed was installed via a package manager.	已通过包管理器安装 Zed。
+Zoom	缩放
+Zoom In	放大
+Zoom Out	缩小
+accessing buffer for entry	访问条目的缓冲区
+activate is not implemented on Linux, ignoring the call	activate 在 Linux 上未实现，忽略此调用
+all excluded files that got open should have a path	所有被打开的排除文件都应有路径
+an edit after git add	git add 后的编辑
+assist not found	未找到助手
+assistant message does not have any tool calls	助手消息没有任何工具调用
+assistant panel	助手面板
+assistant panel was released	助手面板已被释放
+auto-update not initialized	auto-update 未初始化
+banned users cannot invite	不能邀请拉黑用户
+based off the current branch	基于当前分支
+billing preferences not found	未找到计费首选项
+buffer doesn't have a file	缓冲区没有文件
+buffer has no file	缓冲区没有文件
+buffer operations should always be applied	缓冲操作应始终应用
+buffer was dropped	缓冲区已删除
+built-in prompts cannot be saved	内置提示词无法保存
+cached	已缓存
+can only create contexts as the host	只能作为主机创建上下文
+can only send project updates to a project you're in	只能向您所在的项目发送项目更新
+can't reconnect to room: client failed to re-establish connection	无法重新连接到房间：客户端未能重新建立连接
+can't rejoin buffer, epoch has changed	不能重新加入缓冲区，时代已更改
+can't rejoin buffer, no previous collaborator found	不能重新加入缓冲区，找不到以前的协作者
+can't update a project hosted by someone else	不能更新由其他人托管的项目
+cannot call save_as on an excerpt list	不能在摘要列表上调用 save_as
+cannot create worktrees via collab	不能通过协作创建工作树
+cannot join while on another call	不能在另一个呼叫中加入
+cannot open both local and ssh paths	不能同时打开本地和 ssh 路径
+cannot open multiple ssh connections	不能打开多个 ssh 连接
+cannot unshare a project hosted by another user	不可以取消共享由另一个用户托管的项目,
+channel is unbounded	通道是无界的
+channel name can't be blank	频道名称不能为空
+clearing out old locations	清除旧位置
+client not found	未找到客户端
+client reconnected, attempting to rejoin room	客户端已重新连接，正在尝试重新加入房间
+close tab	关闭标签
+collapse all entries	折叠所有条目
+column out of bounds	列超出范围
+commit editor must be singleton	提交编辑器必须是单例
+completion out of expected range	补全超出预期范围
+connection-status	连接状态
+consumer runs to completion	消费者运行完成
+context must be opened via the host	上下文必须通过主机打开
+context not found	上下文未找到
+converting an anchor to a point	转换锚点为点
+copilot code verification	copilot 代码验证
+copilot hasn't started yet	copilot 尚未启动
+copilot is disabled	copilot 已禁用
+copilot is still starting	copilot 仍在启动
+could not find call to decline	不能找到要拒绝的呼叫
+could not find end marker	不能找到结束标记
+could not find newline	找不到换行符
+could not find participant	不能找到参与者
+could not find room	不能找到房间
+could not find user	不能找到用户
+could not initialize logger	无法初始化记录器
+could not update room participant location	不能更新房间参与者位置
+could not update room participant role	不能更新房间参与者角色
+covered no terminals case above	上面已覆盖无终端情况
+crash report	崩溃报告
+create ssh project	创建 ssh 项目
+create ssh server	创建 ssh 服务器
+creating a user and security credentials	创建用户和安全凭证
+credentials not found	未找到凭证
+current_user is not present	current_user 不存在
+detected client disconnection	检测到客户端断开连接
+diagnostic telemetry	诊断遥测
+did not find a ProjectDiffEditor	未找到项目差异编辑器
+did not open an editor for file_a	未为 file_a 打开编辑器
+did not open an item at all	未打开任何项目
+down	下
+editing buffer	编辑缓冲区
+editing text, sure why not?	编辑文本，当然可以
+editor was dropped	编辑器已被丢弃
+editor was released	编辑器已被释放
+editor-selections-dropdown	编辑器选择下拉菜单
+empty message	空消息
+empty project	空项目
+empty quick action bar	空的快速操作栏
+entries_by_path and entries_by_id are inconsistent	entries_by_path 和 entries_by_id 不一致
+error connecting to cli	连接到 cli 时出错
+error creating CLI symlink	创建 CLI 符号链接时出错
+error deserializing GitHub user	反序列化 GitHub 用户时出错
+error downloading copilot release	下载 Copilot 发行版时出错
+error fetching GitHub user	获取 GitHub 用户时出错
+error reading GitHub user	读取 GitHub 用户时出错
+error reading crash file	读取崩溃文件出错
+error reading panic file	读取恐慌文件出错
+error reading response body	读取响应正文时出错
+error removing panic	移除恐慌出错
+error sending crash	发送崩溃出错
+error sending ipc handshake	发送 ipc 握手时出错
+error sending panic	发送恐慌出错
+extensions page	扩展页
+failed to build Bedrock message	构建 Bedrock 消息失败
+failed to build incoming call	构建来电失败
+failed to construct request body	构建请求体失败
+failed to convert path to string	转换路径为字符串失败
+failed to create PATH env variable	创建 PATH 环境变量失败
+failed to create db read transaction	创建数据库读取事务失败
+failed to create directory into which to extract update	无法创建用于提取更新的目录
+failed to create read transaction	创建读取事务失败
+failed to deserialize response body	反序列化响应体失败
+failed to fetch cached embeddings via cloud model	无法通过云模型获取缓存的嵌入
+failed to insert ssh project	插入 SSH 项目失败
+failed to iterate database	迭代数据库失败
+failed to load Markdown language	加载 Markdown 语言失败
+failed to load cargo metadata	加载 cargo 元数据失败
+failed to open a workspace	打开工作区失败
+failed to parse Git remote URL	解析 Git 远程 URL 失败
+failed to parse URL	解析 URL 失败
+failed to parse credentials	解析凭证失败
+failed to parse permalink	解析永久链接失败
+failed to parse response body as UTF-8	将响应体解析为 UTF-8 失败
+failed to read HEAD SHA	读取 HEAD SHA 失败
+failed to read git work directory	读取 git 工作目录失败
+failed to read path after update	更新后读取路径失败
+failed to read project	读取项目失败
+failed to read project host	读取项目主机失败
+failed to read response body	读取响应体失败
+failed to relativize buffer path	相对化缓冲区路径失败
+failed to save a file	保存文件失败
+failed to save contents of buffer	保存缓冲区内容失败
+failed to save serialized editor	保存序列化编辑器失败
+failed to send request to Anthropic	发送请求到 Anthropic 失败
+failed to serialize request	序列化请求失败
+failed to serialize resolve json data	序列化解析 JSON 数据失败
+failed to spawn login shell to source login environment variables	无法生成登录 shell 以获取登录环境变量
+failed to start the kernel process	启动内核进程失败
+failed to stat worktree path	无法统计工作树路径
+failed to stream completion	流式完成失败
+feature upsell: toggle vim	功能推广: 切换 vim
+fetching extensions from blob store	正在从 blob 存储获取扩展
+find and replace	查找和替换
+first open	首次打开
+found no project panels	未找到项目面板
+guests cannot share projects	访客不能分享项目
+have a &mut Workspace	有一个 &mut 工作区
+hide is not implemented on Linux, ignoring the call	hide 在 Linux 上未实现，忽略此调用
+hide_other_apps is not implemented on Linux, ignoring the call	hide_other_apps 在 Linux 上未实现，忽略此调用
+history	历史
+index cannot be zero, as we can never have a separator at 0th position	索引不能为零，因为我们永远不会在第 0 位置有一个分隔符
+inline assist	内联助手
+invalid `ITERATIONS` variable	无效的 `ITERATIONS` 变量
+invalid `OLD_TEXT_LEN` variable	无效的 `OLD_TEXT_LEN` 变量
+invalid `OPERATIONS` variable	无效的 `OPERATIONS` 变量
+invalid `SEED` variable	无效的 `SEED` 变量
+invalid anchor	无效锚点
+invalid assist	无效助手
+invalid buffer operation	无效缓冲操作
+invalid context	无效的上下文
+invalid digest for cached embedding	缓存嵌入的摘要无效
+invalid end	无效的结束位置
+invalid entry	无效条目
+invalid expires_at	无效的 expires_at
+invalid id	无效 ID
+invalid json	无效 json
+invalid language server	无效语言服务器
+invalid location	无效位置
+invalid message	无效消息
+invalid message id	无效信息 ID
+invalid model id	无效模型 ID
+invalid operation	无效操作
+invalid os version	无效操作系统版本
+invalid path	无效路径
+invalid peer id	无效对等 ID
+invalid position	无效的位置
+invalid project	无效项目
+invalid range	无效范围
+invalid request	无效请求
+invalid room	无效房间
+invalid rpc url	无效 rpc url
+invalid running app path	无效运行应用程序路径
+invalid start	无效的起始位置
+invalid status	无效状态
+invalid summary	无效摘要
+invalid timestamp	无效时间戳
+invalid transformation range	无效转换范围
+invalid update	无效更新
+invalid variant	无效变体
+invoking xdg-open	调用 xdg-open
+item is in focus	项目处于焦点
+leaving room	离开房间
+left	左
+live-kit was not initialized	live-kit 未初始化
+loading outline panel	加载大纲面板
+login shell exited with error	登录 shell 退出时出错
+lsp to project inlay hint conversion	LSP 到项目内嵌提示转换
+lsp to project inlay hints conversion	LSP 到项目内嵌提示转换
+markdown preview: open	markdown 预览: 打开
+maybe called with a query that returns more than one row.	可能使用返回多于一行的查询调用。
+message body can't be empty	消息正文不能为空
+message does not have an assistant role	消息没有助手角色
+message editor must be singleton	消息编辑器必须是单例
+missing buffer snapshot	丢失缓冲区快照
+missing cursor position item	缺少光标位置项
+missing label	缺少标签
+missing origin end	缺少结束位置
+missing origin start	缺少开始位置
+missing path	路径丢失
+missing section	缺少部分
+missing target	缺少目标
+missing target end	缺少目标结束位置
+missing target start	缺少目标起始位置
+missing timestamp	缺少时间戳
+missing transaction	缺少事务
+missing variant	缺失变体
+modified diff status for row info	修改后的行信息差异状态
+must sign in before using copilot	使用 Copilot 前必须登录
+navigate_forward	向前导航
+no HOME env var set	未设置 HOME 环境变量
+no active call	无活动呼叫
+no active model	无活动模型
+no active repo	无活动仓库
+no blob store bucket	不是 blob 存储桶
+no blob store client	不是 blob 存储客户端
+no cached binary	无缓存的二进制文件
+no call to cancel	无呼叫可取消
+no channel for room	该房间没有频道
+no commits found	未找到提交记录
+no current user	无当前用户
+no display found	无显示器
+no entry for /a/ directory	没有 /a/ 目录的条目
+no event emitted	无事件发出
+no events	无事件
+no extensions	无扩展
+no id for view	无视图 ID
+no incoming call	无来电
+no language server found for buffer	未找到缓冲区的语言服务器
+no listener for open requests	无打开请求的监听器
+no outline panel	无大纲面板
+no permalink available	无可用永久链接
+no such access token	无此访问令牌
+no such buffer	无此缓冲区
+no such contact	无此联系人
+no such contact request	无此联系人请求
+no such entry	无此条目
+no such invitation	无此邀请
+no such language server	没有这样的语言服务器
+no such member	无此成员
+no such message	无此消息
+no such path	无此路径
+no such project	无此项目
+no such room	无此房间
+no such snapshot	无此快照
+no such worktree	无效的工作树
+no user prompt	无用户提示词
+nonce is required	nonce 是必需的
+not a GitLab URL	不是 GitLab 链接
+not a chat participant	不是聊天参与者
+not a collaborator on this project	不是此项目的合作者
+not a room participant	不是房间参与者
+not authorized to edit projects	无权编辑项目
+not authorized to read projects	无权读取项目
+not connected	未连接
+not implemented	未实现
+not remote	无远程
+not room participants	不是房间参与者
+not signed in	未登录
+not supported	不支持
+not yet implemented	尚未实现
+old_blocks should contain a message_id we've just removed.	old_blocks 应包含我们刚刚删除的 message_id。
+only admins can set participant role	只有管理员才能设置参与者角色
+only files	仅限文件
+only folders	仅限文件夹
+only the host can synchronize contexts	只有主机可以同步上下文
+only the host contexts can be opened	只有主机上下文可以被打开
+open docs	打开文档
+open pnpm project	打开 pnpm 项目
+open project	打开项目
+opening buffer	打开缓冲区
+opening remote context not implemented	未实现打开远程上下文
+opening unstaged changes	打开未暂存的更改
+operation could not be completed	操作无法完成
+pane items do not match expectation	窗格项不符合预期
+participant location was not provided	参与者位置未提供
+path header block	路径头块
+pathbuf should not be nul terminated	pathbuf 不应以空字符结尾
+pick directories	选择目录
+pick files	选择文件
+project diagnostics	项目诊断
+project diagnostics: open	项目诊断: 打开
+project does not exist	项目不存在
+project not found	项目未找到
+project panel should have a selected entry	项目面板应有一个选定的条目
+project panel: collapse all entries	项目面板：折叠所有条目
+project search	项目搜索
+project search: open	项目搜索: 打开
+project was already shared	项目已经共享
+project was dropped	项目已删除
+project was not remote	项目不是远程的
+prompt not found	未找到提示词
+quick action bar	快速操作栏
+reading the timestamp of a buffer operation is not supported	读取缓冲操作的时间戳不受支持
+reading the version of a buffer operation is not supported	读取缓冲操作的版本不受支持
+reconnection failed, leaving room	重新连接失败，正在离开房间
+register_url_scheme unimplemented	register_url_scheme 未实现
+remote worktree can't yet write files	远程工作树尚不能写入文件
+remote worktrees can't yet load binary files	远程工作树尚不能加载二进制文件
+remote worktrees can't yet load files	远程工作树尚不能加载文件
+remote worktrees can't yet load staged files	远程工作树尚不能加载暂存文件
+repo path should not be empty	仓库路径不应为空
+right	右
+room creation failed	创建房间失败
+room does not exist or was already joined	房间不存在或已加入
+room is empty, leaving	房间为空，正在离开
+room is offline	房间已离线
+room reconnection timeout expired	房间重新连接超时
+room was dropped	房间已被丢弃
+row out of bounds	行超出范围
+save modal was not present in spawned modals after awaiting for its answer	在等待其答案后，保存模式未出现在生成的模式中
+save pane group in save workspace	在保存工作区中保存窗格组
+save_as should not have been called	save_as 不应该被调用
+screen capture not implemented	屏幕捕获未实现
+screen was already shared	屏幕已共享
+screen was not shared	屏幕未共享
+search bar query	搜索栏查询
+shared project on unexpected room	分享了意外的房间的项目
+should have active multi buffer to close	应有活动的多缓冲区可关闭
+should have active singleton buffer to close	应有活动的单例缓冲区可关闭
+should have an active editor open	需要有一个活动编辑器打开
+should have inactive files to close	应有未激活的文件可关闭
+should have the multi buffer to close	应有多缓冲区可关闭
+should open a project search view after spawning a new search	生成新搜索后应打开项目搜索视图
+sign in required	需要登录
+single called with a query that returns more than one row.	使用返回多于一行的查询调用 single。
+single called with query that returns no rows.	使用返回无行的查询调用 single。
+subscribed to track by unknown participant	订阅了未知参与者的轨道
+successfully reconnected to room	成功重新连接到房间
+to cancel	取消
+toggle buffer search	切换缓冲区搜索
+toggle inline assistant	切换内联助手
+toggle outline view	切换大纲视图
+toggle_editor_selections_icon	切换编辑器选择图标
+too many users	用户过多
+tool not used	工具未使用
+tool use not implemented for Google AI	Google AI 的工具使用尚未实现
+tried to join channel call directly	尝试直接加入频道呼叫
+typescript-language-server	TypeScript 语言服务器
+unable to get module handle	无法获取模块句柄
+unable to initialize Windows OLE	无法初始化 Windows OLE
+unable to load icon file	无法加载图标文件
+unable to parse file path	无法解析文件路径
+unable to update search view	无法更新搜索视图
+unhide_other_apps is not implemented on Linux, ignoring the call	unhide_other_apps 在 Linux 上未实现，忽略此调用
+unknown extension	未知扩展
+unknown extension version	未知扩展版本
+unpin tab	取消固定标签
+unpinned tabs	未固定的标签
+unsubscribed from track by unknown participant	取消订阅了未知参与者的轨道
+untitled	未命名
+up	上
+upgrade required	需要升级
+user has not signed the Zed CLA	用户尚未签署 Zed CLA
+user is not a channel admin or channel does not exist	用户不是频道管理员或频道不存在
+user is not a channel member or channel does not exist	用户不是频道成员或频道不存在
+user is not a channel participant or channel does not exist	用户不是频道参与者或频道不存在
+user is not a member of channel	用户不是频道的成员
+user is not in the room	用户不在房间里
+user not found	用户未找到
+user was already invited	用户已被邀请
+version not found	版本未找到
+version not found on saved context	在保存的上下文中未找到版本
+waiting to resume updates	等待恢复更新
+we have the last element	我们有最后一个元素
+welcome page	欢迎页
+welcome page: change theme	欢迎页：更改主题
+welcome page: close	欢迎页：关闭
+welcome page: edit settings	欢迎页：编辑设置
+welcome page: install cli	欢迎页：安装 CLI
+welcome page: open extensions	欢迎页：打开扩展
+welcome page: sign in to copilot	欢迎页：登录 Copilot
+welcome page: toggle diagnostic telemetry	欢迎页：切换诊断遥测
+welcome page: toggle metric telemetry	欢迎页面：切换指标遥测
+welcome page: toggle vim	欢迎页：切换 Vim
+welcome page: view docs	欢迎页：查看文档
+workspace dropped	工作区已丢弃
+workspace was dropped	工作区已被丢弃
+worktree disappeared	工作树消失
+worktree dropped	工作树已删除
+worktree id does not match file	工作树 ID 与文件不匹配
+worktree not found	工作树未找到
+worktree was dropped	工作树已删除
+worktree was removed	工作树已被移除
+you can't prepaint LineWithInvisibles twice	你不能两次预绘制带有不可见字符的行
+you have unsaved changes	您有未保存的更改
+zed is already running	zed 已在运行
+«Here is a link »«https://zed.dev»« to zeds website»	«这是一个链接 »«https://zed.dev»« 到 zeds 网站»

@@ -14,6 +14,14 @@ use std::{
 pub struct SharedString(ArcCow<'static, str>);
 
 impl SharedString {
+    /// Returns the original static string, excluding runtime data such as filenames.
+    pub fn as_static_str(&self) -> Option<&'static str> {
+        match &self.0 {
+            ArcCow::Borrowed(text) => Some(*text),
+            ArcCow::Owned(_) => None,
+        }
+    }
+
     /// Creates a static [`SharedString`] from a `&'static str`.
     pub const fn new_static(str: &'static str) -> Self {
         Self(ArcCow::Borrowed(str))

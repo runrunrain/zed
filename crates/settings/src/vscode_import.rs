@@ -926,6 +926,7 @@ impl VsCodeSettings {
             agent_buffer_font_size: None,
             theme: None,
             icon_theme: None,
+            ui_language: None,
             ui_density: None,
             unnecessary_code_fade: None,
             experimental_theme_overrides: None,

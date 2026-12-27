@@ -95,6 +95,8 @@ impl From<settings::UiDensity> for UiDensity {
 /// Customizable settings for the UI and theme system.
 #[derive(Clone, PartialEq, RegisterSetting)]
 pub struct ThemeSettings {
+    /// The language of the application interface.
+    pub ui_language: settings::UiLanguage,
     /// The UI font size. Determines the size of text in the UI,
     /// as well as the size of a [gpui::Rems] unit.
     ///
@@ -705,6 +707,7 @@ impl settings::Settings for ThemeSettings {
         let theme_selection: ThemeSelection = content.theme.clone().unwrap().into();
         let icon_theme_selection: IconThemeSelection = content.icon_theme.clone().unwrap().into();
         Self {
+            ui_language: content.ui_language.unwrap_or_default(),
             ui_font_size: clamp_font_size(content.ui_font_size.unwrap().into_gpui()),
             ui_font: Font {
                 family: content.ui_font_family.as_ref().unwrap().0.clone().into(),

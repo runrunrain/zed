@@ -1,0 +1,1 @@
+zh-CN.tsv includes Simplified Chinese translations adapted from https://github.com/TC999/zed-loc (zh.json, MIT, see LICENSE), with additional translations for this build. Each row contains an English UI string, a tab and its Chinese translation.
