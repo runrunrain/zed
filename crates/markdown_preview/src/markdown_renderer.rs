@@ -887,18 +887,31 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
             MarkdownParagraphChunk::Text(parsed) => {
                 let element_id = cx.next_id(&parsed.source_range);
 
+                let reading = cx.reading_size.is_some();
                 let highlights = gpui::combine_highlights(
                     parsed.highlights.iter().filter_map(|(range, highlight)| {
                         highlight
                             .to_highlight_style(&syntax_theme)
-                            .map(|style| (range.clone(), style))
+                            .map(|mut style| {
+                                if reading
+                                    && parsed.regions.iter().any(|(span, region)| {
+                                        region.link.is_some()
+                                            && span.start <= range.start
+                                            && span.end >= range.end
+                                    })
+                                {
+                                    style.underline = None;
+                                }
+                                (range.clone(), style)
+                            })
                     }),
                     parsed.regions.iter().filter_map(|(range, region)| {
                         if region.code {
                             Some((
                                 range.clone(),
                                 HighlightStyle {
-                                    background_color: Some(code_span_bg_color),
+                                    background_color: (!reading).then_some(code_span_bg_color),
+                                    color: region.link.as_ref().map(|_| link_color),
                                     ..Default::default()
                                 },
                             ))
@@ -907,7 +920,7 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
                                 range.clone(),
                                 HighlightStyle {
                                     color: Some(link_color),
-                                    font_weight: Some(gpui::FontWeight::MEDIUM),
+
                                     ..Default::default()
                                 },
                             ))
@@ -928,7 +941,58 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
                 let starts_with_file = cx.reading_size.is_some()
                     && link_ranges.first().is_some_and(|range| range.start == 0)
                     && matches!(links.first(), Some(Link::Path { .. }));
+                let text = StyledText::new(parsed.contents.clone()).with_highlights(highlights);
+                let layout = text.layout().clone();
+                let spans: Vec<_> = parsed
+                    .regions
+                    .iter()
+                    .filter(|(_, region)| reading && region.code)
+                    .map(|(span, _)| span.clone())
+                    .collect();
                 let element = div()
+                    .relative()
+                    .when(!spans.is_empty(), |this| {
+                        this.child(
+                            gpui::canvas(
+                                |_, _, _| (),
+                                move |_, _, window, _| {
+                                    let height = layout.line_height();
+                                    let bounds = layout.bounds();
+                                    for span in spans {
+                                        let (Some(start), Some(end)) = (
+                                            layout.position_for_index(span.start),
+                                            layout.position_for_index(span.end),
+                                        ) else {
+                                            continue;
+                                        };
+                                        let mut y = start.y;
+                                        while y <= end.y && height > px(0.) {
+                                            let left =
+                                                if y == start.y { start.x } else { bounds.left() };
+                                            let right =
+                                                if y == end.y { end.x } else { bounds.right() };
+                                            if right > left {
+                                                let rect = gpui::Bounds::new(
+                                                    gpui::point(left - px(3.), y + height * 0.10),
+                                                    gpui::size(
+                                                        right - left + px(6.),
+                                                        height * 0.80,
+                                                    ),
+                                                );
+                                                window.paint_quad(
+                                                    gpui::fill(rect, code_span_bg_color)
+                                                        .corner_radii(height * 0.22),
+                                                );
+                                            }
+                                            y += height;
+                                        }
+                                    }
+                                },
+                            )
+                            .absolute()
+                            .size_full(),
+                        )
+                    })
                     .when(starts_with_file, |this| {
                         this.relative().pl(cx.scaled_rems(1.3)).child(
                             div().absolute().left_0().top(cx.scaled_rems(0.32)).child(
@@ -939,45 +1003,45 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
                         )
                     })
                     .child(
-                        InteractiveText::new(
-                            element_id,
-                            StyledText::new(parsed.contents.clone()).with_highlights(highlights),
-                        )
-                        .tooltip({
-                            let links = links.clone();
-                            let link_ranges = link_ranges.clone();
-                            move |idx, _, cx| {
-                                for (ix, range) in link_ranges.iter().enumerate() {
-                                    if range.contains(&idx) {
-                                        return Some(LinkPreview::new(&links[ix].to_string(), cx));
+                        InteractiveText::new(element_id, text)
+                            .tooltip({
+                                let links = links.clone();
+                                let link_ranges = link_ranges.clone();
+                                move |idx, _, cx| {
+                                    for (ix, range) in link_ranges.iter().enumerate() {
+                                        if range.contains(&idx) {
+                                            return Some(LinkPreview::new(
+                                                &links[ix].to_string(),
+                                                cx,
+                                            ));
+                                        }
                                     }
+                                    None
                                 }
-                                None
-                            }
-                        })
-                        .on_click(
-                            link_ranges,
-                            move |clicked_range_ix, window, cx| match &links[clicked_range_ix] {
-                                Link::Web { url } => cx.open_url(url),
-                                Link::Path { path, .. } => {
-                                    if let Some(workspace) = &workspace {
-                                        _ = workspace.update(cx, |workspace, cx| {
-                                            workspace
-                                                .open_abs_path(
-                                                    normalize_path(path.clone().as_path()),
-                                                    OpenOptions {
-                                                        visible: Some(OpenVisible::None),
-                                                        ..Default::default()
-                                                    },
-                                                    window,
-                                                    cx,
-                                                )
-                                                .detach();
-                                        });
+                            })
+                            .on_click(
+                                link_ranges,
+                                move |clicked_range_ix, window, cx| match &links[clicked_range_ix] {
+                                    Link::Web { url } => cx.open_url(url),
+                                    Link::Path { path, .. } => {
+                                        if let Some(workspace) = &workspace {
+                                            _ = workspace.update(cx, |workspace, cx| {
+                                                workspace
+                                                    .open_abs_path(
+                                                        normalize_path(path.clone().as_path()),
+                                                        OpenOptions {
+                                                            visible: Some(OpenVisible::None),
+                                                            ..Default::default()
+                                                        },
+                                                        window,
+                                                        cx,
+                                                    )
+                                                    .detach();
+                                            });
+                                        }
                                     }
-                                }
-                            },
-                        ),
+                                },
+                            ),
                     )
                     .into_any();
                 any_element.push(element);

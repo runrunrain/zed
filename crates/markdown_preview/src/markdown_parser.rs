@@ -392,10 +392,17 @@ impl<'a> MarkdownParser<'a> {
                     Tag::Strong => bold_depth += 1,
                     Tag::Strikethrough => strikethrough_depth += 1,
                     Tag::Link { dest_url, .. } => {
-                        link = Link::identify(
-                            self.file_location_directory.clone(),
-                            dest_url.to_string(),
-                        );
+                        let directory = self.file_location_directory.clone();
+                        link =
+                            Link::identify(directory.clone(), dest_url.to_string()).or_else(|| {
+                                // A local fragment is not part of the filename. Prefer literal paths
+                                // first so files containing a hash still work.
+                                let (file, _) = dest_url.split_once('#')?;
+                                if file.is_empty() {
+                                    return None;
+                                }
+                                Link::identify(directory, file.to_owned())
+                            });
                     }
                     Tag::Image { dest_url, .. } => {
                         if !text.is_empty() {
