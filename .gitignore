@@ -53,3 +53,14 @@ crates/docs_preprocessor/actions.json
 # Local documentation audit files
 /december-2025-releases.md
 /docs/december-2025-documentation-gaps.md
+
+# Local fork builds and private preview profiles
+/.local-archive/
+/.native-preview/
+/.language-test/
+/zed/target/
+/dist/
+/*.log
+/demo.md
+/run-native.ps1
+/启动 Zed.cmd

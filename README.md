@@ -1,46 +1,44 @@
-# Zed
+# Zed Codex Markdown
 
-[![Zed](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zed-industries/zed/main/assets/badge/v0.json)](https://zed.dev)
-[![CI](https://github.com/zed-industries/zed/actions/workflows/run_tests.yml/badge.svg)](https://github.com/zed-industries/zed/actions/workflows/run_tests.yml)
+基于 [Zed 0.227.1](https://github.com/zed-industries/zed/tree/v0.227.1) 的社区分支，在原生 Markdown 预览中采用接近 Codex 会话的排版，提供简体中文和英文界面。当前发布平台为 Windows x64。
 
-Welcome to Zed, a high-performance, multiplayer code editor from the creators of [Atom](https://github.com/atom/atom) and [Tree-sitter](https://github.com/tree-sitter/tree-sitter).
+[下载最新版](https://github.com/runrunrain/zed/releases/latest) · [版本记录](CHANGELOG.md) · [排版示例](examples/markdown/reading.md) · [上游说明](README.upstream.md)
 
----
+## 开始使用
 
-### Installation
+1. 下载发布页中的 Windows x64 ZIP，完整解压，在根目录启动 `Zed.exe`。当前版本未经代码签名。
+2. 打开 `examples/markdown/reading.md`，在编辑区按 **Ctrl+Shift+V** 打开预览。
+3. 选择浅色主题（例如 One Light）可获得白底深色正文。深色主题沿用编辑器配色。界面字号控制预览字号，建议从 16 开始。
 
-On macOS, Linux, and Windows you can [download Zed directly](https://zed.dev/download) or install Zed via your local package manager ([macOS](https://zed.dev/docs/installation#macos)/[Linux](https://zed.dev/docs/linux#installing-via-a-package-manager)/[Windows](https://zed.dev/docs/windows#package-managers)).
+预览在宽窗口内居中，窄窗口内自动换行。标题、段间距、橙色链接和圆角行内代码均由原生渲染器绘制。段首文件链接带图标，文件链接中的片段暂不支持精确定位。
 
-Other platforms are not yet available:
+## 设置与更新
 
-- Web ([tracking issue](https://github.com/zed-industries/zed/issues/5396))
+默认使用简体中文。在常规设置中切换界面语言，也可以把 `settings.json` 中的 `ui_language` 设为 `"en"` 或 `"zh-CN"`。部分动态消息、扩展和外部工具输出可能保留英文。
 
-### Developing Zed
+Windows 版使用独立的 `ZedCodexMarkdown` 配置与数据目录。默认关闭上游自动更新，请从本仓库发布页下载新版本，在新目录解压。压缩包内的 `bin/zed.exe` 是命令行入口。
 
-- [Building Zed for macOS](./docs/src/development/macos.md)
-- [Building Zed for Linux](./docs/src/development/linux.md)
-- [Building Zed for Windows](./docs/src/development/windows.md)
+## 开发
 
-### Contributing
+保留上游 Cargo 工作区布局，定制代码直接维护在 `codex-markdown` 分支。
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for ways you can contribute to Zed.
+| 路径 | 用途 |
+| --- | --- |
+| [crates/markdown_preview](crates/markdown_preview) | Markdown 解析、布局与绘制 |
+| [crates/ui/locales](crates/ui/locales) | 双语词表、来源和校验脚本 |
+| [crates/settings_ui](crates/settings_ui) | 设置页、选项与搜索 |
+| [assets/settings/default.json](assets/settings/default.json) | 默认配置 |
+| [script/package-codex.ps1](script/package-codex.ps1) | Windows x64 构建与打包 |
 
-Also... we're hiring! Check out our [jobs](https://zed.dev/jobs) page for open roles.
+按 [上游 Windows 构建指南](https://zed.dev/docs/development/windows) 配置 Rust、Visual Studio C++ 工具链及对应的 Spectre 缓解库、Windows SDK、CMake 和 protoc。使用 Python 3 校验词表。在仓库根目录的 PowerShell 中运行以下命令。
 
-### Licensing
+```powershell
+python -X utf8 crates/ui/locales/check_zh.py
+./script/package-codex.ps1
+```
 
-License information for third party dependencies must be correctly provided for CI to pass.
+构建使用锁定依赖，下载并校验 ConPTY 和 AMD AGS，在 `dist/` 输出 ZIP 和 SHA-256 文件。若 protoc 无法读取标准定义，请将 `PROTOC_INCLUDE` 指向包含 `google/protobuf` 的目录。仅打包已有的 Release 构建可加 `-SkipBuild`。
 
-We use [`cargo-about`](https://github.com/EmbarkStudios/cargo-about) to automatically comply with open source licenses. If CI is failing, check the following:
+## 来源与许可
 
-- Is it showing a `no license specified` error for a crate you've created? If so, add `publish = false` under `[package]` in your crate's Cargo.toml.
-- Is the error `failed to satisfy license requirements` for a dependency? If so, first determine what license the project has and whether this system is sufficient to comply with this license's requirements. If you're unsure, ask a lawyer. Once you've verified that this system is acceptable add the license's SPDX identifier to the `accepted` array in `script/licenses/zed-licenses.toml`.
-- Is `cargo-about` unable to find the license for a dependency? If so, add a clarification field at the end of `script/licenses/zed-licenses.toml`, as specified in the [cargo-about book](https://embarkstudios.github.io/cargo-about/cli/generate/config.html#crate-configuration).
-
-## Sponsorship
-
-Zed is developed by **Zed Industries, Inc.**, a for-profit company.
-
-If you’d like to financially support the project, you can do so via GitHub Sponsors.
-Sponsorships go directly to Zed Industries and are used as general company revenue.
-There are no perks or entitlements associated with sponsorship.
+本项目由社区独立维护，与 Zed Industries 和 OpenAI 无隶属关系。各组件沿用上游许可，见 [GPL](LICENSE-GPL)、[AGPL](LICENSE-AGPL)、[Apache](LICENSE-APACHE) 和各 crate 的清单。部分翻译改编自 [TC999/zed-loc](https://github.com/TC999/zed-loc)，见 [MIT 许可](crates/ui/locales/LICENSE)。
