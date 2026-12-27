@@ -31,7 +31,7 @@ pub fn app_identifier() -> &'static str {
         ReleaseChannel::Dev => "Zed-Editor-Dev",
         ReleaseChannel::Nightly => "Zed-Editor-Nightly",
         ReleaseChannel::Preview => "Zed-Editor-Preview",
-        ReleaseChannel::Stable => "Zed-Editor-Stable",
+        ReleaseChannel::Stable => "Zed-Codex-Markdown",
     }
 }
 
