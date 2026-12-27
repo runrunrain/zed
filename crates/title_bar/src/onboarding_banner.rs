@@ -138,7 +138,13 @@ impl Render for OnboardingBanner {
                                                 .color(Color::Muted),
                                         )
                                     })
-                                    .child(Label::new(&self.details.label).size(LabelSize::Small)),
+                                    .child(
+                                        Label::new(ui::locale::menu_label(
+                                            self.details.label.clone().into(),
+                                            cx,
+                                        ))
+                                        .size(LabelSize::Small),
+                                    ),
                             ),
                     )
                     .on_click(cx.listener(|this, _, window, cx| {

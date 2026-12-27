@@ -731,7 +731,7 @@ impl TitleBar {
         let display_name = if let Some(ref name) = name {
             util::truncate_and_trailoff(name, MAX_PROJECT_NAME_LENGTH)
         } else {
-            "Open Recent Project".to_string()
+            ui::locale::text("Open Recent Project", cx).to_string()
         };
 
         let focus_handle = workspace

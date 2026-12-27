@@ -538,7 +538,10 @@ impl Render for ErrorMessagePrompt {
                             .max_w_96()
                             .max_h_40()
                             .overflow_y_scroll()
-                            .child(Label::new(self.message.clone()).size(LabelSize::Small)),
+                            .child(
+                                Label::new(ui::locale::message(self.message.clone(), cx))
+                                    .size(LabelSize::Small),
+                            ),
                     )
                     .when_some(self.label_and_url_button.clone(), |elm, (label, url)| {
                         elm.child(
@@ -738,8 +741,8 @@ pub mod simple_message_notification {
             S: Into<SharedString>,
         {
             let message = message.into();
-            Self::new_from_builder(cx, move |_, _| {
-                Label::new(message.clone()).into_any_element()
+            Self::new_from_builder(cx, move |_, cx| {
+                Label::new(ui::locale::message(message.clone(), cx)).into_any_element()
             })
         }
 

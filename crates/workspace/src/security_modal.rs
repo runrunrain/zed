@@ -75,7 +75,9 @@ impl Render for SecurityModal {
             "Unrecognized Projects"
         };
 
-        let trust_label = self.build_trust_label();
+        let trust_label = self
+            .build_trust_label()
+            .map(|label| ui::locale::message(label.into_owned(), cx));
 
         AlertModal::new("security-modal")
             .width(rems(40.))

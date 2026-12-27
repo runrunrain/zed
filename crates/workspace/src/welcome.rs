@@ -51,7 +51,7 @@ impl RenderOnce for SectionHeader {
             .mb_2()
             .gap_2()
             .child(
-                Label::new(self.title.to_ascii_uppercase())
+                Label::new(ui::locale::menu_label(self.title, cx).to_ascii_uppercase())
                     .buffer_font(cx)
                     .color(Color::Muted)
                     .size(LabelSize::XSmall),
@@ -411,7 +411,7 @@ impl Render for WelcomePage {
                                     .gap_4()
                                     .child(Vector::square(VectorName::ZedLogo, rems_from_px(45.)))
                                     .child(
-                                        v_flex().child(Headline::new(welcome_label)).child(
+                                        v_flex().child(Headline::new(ui::locale::text(welcome_label, cx))).child(
                                             Label::new("The editor for what's next")
                                                 .size(LabelSize::Small)
                                                 .color(Color::Muted)
@@ -454,7 +454,7 @@ impl Item for WelcomePage {
     type Event = ItemEvent;
 
     fn tab_content_text(&self, _detail: usize, _cx: &App) -> SharedString {
-        "Welcome".into()
+        ui::locale::text("Welcome", _cx).into()
     }
 
     fn telemetry_event_text(&self) -> Option<&'static str> {

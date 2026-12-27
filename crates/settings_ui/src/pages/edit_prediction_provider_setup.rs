@@ -313,7 +313,9 @@ fn render_api_key_provider(
                                     "Or set the {} env var and restart Zed.",
                                     env_var_name.as_ref()
                                 );
-                                Label::new(label).size(LabelSize::Small).color(Color::Muted)
+                                Label::new(ui::locale::message(label, cx))
+                                    .size(LabelSize::Small)
+                                    .color(Color::Muted)
                             })
                         }),
                 )

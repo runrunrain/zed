@@ -715,10 +715,11 @@ impl Render for ActivityIndicator {
             .id("activity-indicator")
             .on_action(cx.listener(Self::show_error_message))
             .on_action(cx.listener(Self::dismiss_message));
-        let Some(content) = self.content_to_render(cx) else {
+        let Some(mut content) = self.content_to_render(cx) else {
             return result;
         };
         let activity_indicator = cx.entity().downgrade();
+        content.message = ui::locale::message(content.message, cx).to_string();
         let truncate_content = content.message.len() > MAX_MESSAGE_LEN;
         result.gap_2().child(
             PopoverMenu::new("activity-indicator-popover")

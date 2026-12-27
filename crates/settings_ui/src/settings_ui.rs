@@ -662,7 +662,7 @@ pub fn open_settings_editor(
         cx.open_window(
             WindowOptions {
                 titlebar: Some(TitlebarOptions {
-                    title: Some("Zed — Settings".into()),
+                    title: Some(ui::locale::text("Zed — Settings", cx).into()),
                     appears_transparent: true,
                     traffic_light_position: Some(point(px(12.0), px(12.0))),
                 }),
@@ -1154,6 +1154,11 @@ fn render_settings_item(
     sub_field: bool,
     cx: &mut Context<'_, SettingsWindow>,
 ) -> Stateful<Div> {
+    let description = if ui::locale::is_chinese(cx) && setting_item.title == "Semantic Tokens" {
+        "关闭：不请求语义标记。组合：同时使用语言服务器和 Tree-sitter 高亮。完整：仅使用语言服务器提供的语义高亮。"
+    } else {
+        setting_item.description
+    };
     let (found_in_file, _) = setting_item.field.file_set_in(file.clone(), cx);
     let file_set_in = SettingsUiFile::from_settings(found_in_file.clone());
 
@@ -1198,11 +1203,14 @@ fn render_settings_item(
                             file_set_in.filter(|file_set_in| file_set_in != &file),
                             |this, file_set_in| {
                                 this.child(
-                                    Label::new(format!(
-                                        "—  Modified in {}",
-                                        settings_window
-                                            .display_name(&file_set_in)
-                                            .expect("File name should exist")
+                                    Label::new(ui::locale::message(
+                                        format!(
+                                            "—  Modified in {}",
+                                            settings_window
+                                                .display_name(&file_set_in, cx)
+                                                .expect("File name should exist")
+                                        ),
+                                        cx,
                                     ))
                                     .color(Color::Muted)
                                     .size(LabelSize::Small),
@@ -1211,7 +1219,7 @@ fn render_settings_item(
                         ),
                 )
                 .child(
-                    Label::new(SharedString::new_static(setting_item.description))
+                    Label::new(SharedString::new_static(description))
                         .size(LabelSize::Small)
                         .color(Color::Muted),
                 ),
@@ -1996,7 +2004,9 @@ impl SettingsWindow {
             parts
                 .iter()
                 .flat_map(|s| {
-                    s.split(|c: char| !c.is_alphanumeric())
+                    std::iter::once(*s)
+                        .chain(ui::locale::translation(s))
+                        .flat_map(|part| part.split(|c: char| !c.is_alphanumeric()))
                         .filter(|w| !w.is_empty())
                         .map(|w| w.to_lowercase())
                 })
@@ -2301,7 +2311,7 @@ impl SettingsWindow {
             |ix, file: &SettingsUiFile, focus_handle, cx: &mut Context<SettingsWindow>| {
                 Button::new(
                     ix,
-                    self.display_name(&file)
+                    self.display_name(&file, cx)
                         .expect("Files should always have a name"),
                 )
                 .toggle_state(file == &self.current_file)
@@ -2357,7 +2367,7 @@ impl SettingsWindow {
                                     DropdownMenu::new(
                                         "more-files",
                                         format!("+{}", self.files.len() - (OVERFLOW_LIMIT + 1)),
-                                        ContextMenu::build(window, cx, move |mut menu, _, _| {
+                                        ContextMenu::build(window, cx, move |mut menu, _, cx| {
                                             for (mut ix, (file, focus_handle)) in self
                                                 .files
                                                 .iter()
@@ -2368,12 +2378,15 @@ impl SettingsWindow {
                                                     if selected_file_ix == ix {
                                                         ix = OVERFLOW_LIMIT;
                                                         (
-                                                            self.display_name(&self.files[ix].0),
+                                                            self.display_name(
+                                                                &self.files[ix].0,
+                                                                cx,
+                                                            ),
                                                             self.files[ix].1.clone(),
                                                         )
                                                     } else {
                                                         (
-                                                            self.display_name(&file),
+                                                            self.display_name(&file, cx),
                                                             focus_handle.clone(),
                                                         )
                                                     };
@@ -2425,9 +2438,9 @@ impl SettingsWindow {
             )
     }
 
-    pub(crate) fn display_name(&self, file: &SettingsUiFile) -> Option<String> {
+    pub(crate) fn display_name(&self, file: &SettingsUiFile, cx: &App) -> Option<String> {
         match file {
-            SettingsUiFile::User => Some("User".to_string()),
+            SettingsUiFile::User => Some(ui::locale::text("User", cx).to_string()),
             SettingsUiFile::Project((worktree_id, path)) => self
                 .worktree_root_dirs
                 .get(&worktree_id)
@@ -2725,7 +2738,7 @@ impl SettingsWindow {
                             ),
                             cx.theme().colors().surface_background.opacity(0.5),
                         )
-                        .suffix(focus_keybind_label),
+                        .suffix(ui::locale::text(focus_keybind_label, cx)),
                     ),
             )
     }
@@ -2915,9 +2928,12 @@ impl SettingsWindow {
             .gap_1()
             .child(Label::new("No Results"))
             .child(
-                Label::new(format!("No settings match \"{}\"", search_query))
-                    .size(LabelSize::Small)
-                    .color(Color::Muted),
+                Label::new(ui::locale::message(
+                    format!("No settings match \"{}\"", search_query),
+                    cx,
+                ))
+                .size(LabelSize::Small)
+                .color(Color::Muted),
             )
     }
 
@@ -3177,11 +3193,11 @@ impl SettingsWindow {
                 Banner::new()
                     .severity(Severity::Warning)
                     .child(
-                        v_flex()
-                            .my_0p5()
-                            .gap_0p5()
-                            .child(Label::new(label))
-                            .child(Label::new(error).size(LabelSize::Small).color(Color::Muted)),
+                        v_flex().my_0p5().gap_0p5().child(Label::new(label)).child(
+                            Label::new(ui::locale::message(error, cx))
+                                .size(LabelSize::Small)
+                                .color(Color::Muted),
+                        ),
                     )
                     .action_slot(
                         div().pr_1().pb_1().child(

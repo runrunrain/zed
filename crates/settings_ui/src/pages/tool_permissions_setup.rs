@@ -231,14 +231,20 @@ fn render_tool_list_item(
     let rule_summary = if rule_count > 0 || invalid_count > 0 {
         let mut parts = Vec::new();
         if rule_count > 0 {
-            if rule_count == 1 {
+            if ui::locale::is_chinese(cx) {
+                parts.push(format!("{rule_count} 条规则"));
+            } else if rule_count == 1 {
                 parts.push("1 rule".to_string());
             } else {
                 parts.push(format!("{} rules", rule_count));
             }
         }
         if invalid_count > 0 {
-            parts.push(format!("{} invalid", invalid_count));
+            parts.push(if ui::locale::is_chinese(cx) {
+                format!("{invalid_count} 条无效")
+            } else {
+                format!("{} invalid", invalid_count)
+            });
         }
         Some(parts.join(", "))
     } else {
@@ -320,7 +326,11 @@ pub(crate) fn render_tool_config_page(
     cx: &mut Context<SettingsWindow>,
 ) -> AnyElement {
     let rules = get_tool_rules(tool.id, cx);
-    let page_title = format!("{} Tool", tool.name);
+    let page_title = if ui::locale::is_chinese(cx) {
+        format!("{}工具", ui::locale::text(tool.name, cx))
+    } else {
+        format!("{} Tool", tool.name)
+    };
     let scroll_step = px(80.);
 
     v_flex()
@@ -368,7 +378,7 @@ pub(crate) fn render_tool_config_page(
                 this.child(
                     Banner::new()
                         .severity(Severity::Warning)
-                        .child(Label::new(error).size(LabelSize::Small))
+                        .child(Label::new(ui::locale::message(error, cx)).size(LabelSize::Small))
                         .action_slot(
                             Button::new("dismiss-regex-error", "Dismiss")
                                 .style(ButtonStyle::Tinted(ui::TintColor::Warning))
@@ -436,7 +446,14 @@ fn render_hardcoded_rules(smaller_font_size: bool, cx: &App) -> AnyElement {
             }
         })
         .text_color(cx.theme().colors().text_muted)
-        .child(render_inline_code_markdown(HARDCODED_RULES_DESCRIPTION, cx))
+        .child(render_inline_code_markdown(
+            if ui::locale::is_chinese(cx) {
+                "始终阻止对 `$HOME`、`~`、`.`、`..` 或 `/` 执行 `rm -rf` 命令。"
+            } else {
+                HARDCODED_RULES_DESCRIPTION
+            },
+            cx,
+        ))
         .into_any_element()
 }
 
@@ -564,7 +581,7 @@ fn render_verification_section(
                             this.child(render_hardcoded_rules(true, cx))
                         } else if let Some(reason) = &denial_reason {
                             this.child(
-                                Label::new(format!("Denied: {}", reason))
+                                Label::new(ui::locale::message(format!("Denied: {}", reason),cx))
                                     .size(LabelSize::XSmall)
                                     .color(Color::Warning),
                             )
@@ -586,7 +603,7 @@ fn render_verification_section(
                         denial_reason.filter(|_| patterns_agree && !is_hardcoded_denial),
                         |this, reason| {
                             this.child(
-                                Label::new(format!("Reason: {}", reason))
+                                Label::new(ui::locale::message(format!("Reason: {}", reason),cx))
                                     .size(LabelSize::XSmall)
                                     .color(Color::Error),
                             )

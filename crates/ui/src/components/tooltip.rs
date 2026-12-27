@@ -30,7 +30,7 @@ impl From<SharedString> for Title {
 impl RenderOnce for Title {
     fn render(self, window: &mut Window, cx: &mut App) -> impl gpui::IntoElement {
         match self {
-            Title::Str(title) => title.into_any_element(),
+            Title::Str(title) => crate::locale::message(title, cx).into_any_element(),
             Title::Callback(element) => element(window, cx),
         }
     }
@@ -196,7 +196,7 @@ impl Tooltip {
 
 impl Render for Tooltip {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        tooltip_container(cx, |el, _| {
+        tooltip_container(cx, |el, cx| {
             el.child(
                 h_flex()
                     .gap_4()
@@ -207,9 +207,11 @@ impl Render for Tooltip {
             )
             .when_some(self.meta.clone(), |this, meta| {
                 this.child(
-                    div()
-                        .max_w_72()
-                        .child(Label::new(meta).size(LabelSize::Small).color(Color::Muted)),
+                    div().max_w_72().child(
+                        Label::new(crate::locale::message(meta, cx))
+                            .size(LabelSize::Small)
+                            .color(Color::Muted),
+                    ),
                 )
             })
         })
