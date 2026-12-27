@@ -14,7 +14,7 @@ use gpui::{
     AbsoluteLength, Animation, AnimationExt, AnyElement, App, AppContext as _, Context, Div,
     Element, ElementId, Entity, HighlightStyle, Hsla, ImageSource, InteractiveText, IntoElement,
     Keystroke, Modifiers, ParentElement, Render, RenderImage, Resource, SharedString, Styled,
-    StyledText, Task, TextStyle, WeakEntity, Window, div, img, pulsating_between, rems,
+    StyledText, Task, TextStyle, WeakEntity, Window, div, img, pulsating_between,
 };
 use settings::Settings;
 use std::{
@@ -176,7 +176,7 @@ pub struct RenderContext<'a> {
     next_id: usize,
     buffer_font_family: SharedString,
     buffer_text_style: TextStyle,
-    text_style: TextStyle,
+    reading_size: Option<AbsoluteLength>,
     border_color: Hsla,
     title_bar_background_color: Hsla,
     panel_background_color: Hsla,
@@ -216,7 +216,7 @@ impl<'a> RenderContext<'a> {
             indent: 0,
             buffer_font_family,
             buffer_text_style,
-            text_style: window.text_style(),
+            reading_size: None,
             syntax_theme: theme.syntax().clone(),
             border_color: theme.colors().border,
             title_bar_background_color: theme.colors().title_bar_background,
@@ -247,12 +247,22 @@ impl<'a> RenderContext<'a> {
         ElementId::from(SharedString::from(id))
     }
 
-    /// HACK: used to have rems relative to buffer font size, so that things scale appropriately as
-    /// buffer font size changes. The callees of this function should be reimplemented to use real
-    /// relative sizing once that is implemented in GPUI
+    pub(crate) fn with_reading_style(mut self, cx: &App) -> Self {
+        self.reading_size = Some(ThemeSettings::get_global(cx).ui_font_size(cx).into());
+        if cx.theme().appearance().is_light() {
+            self.text_color = gpui::rgb(0x1b1e20).into();
+            self.link_color = gpui::rgb(0xe85814).into();
+            self.code_block_background_color = gpui::rgb(0xf6f7f8).into();
+            self.code_span_background_color = gpui::rgb(0xe9eaea).into();
+        } else {
+            self.link_color = gpui::rgb(0xff955c).into();
+        }
+        self
+    }
+
     pub fn scaled_rems(&self, rems: f32) -> Rems {
-        self.buffer_text_style
-            .font_size
+        self.reading_size
+            .unwrap_or(self.buffer_text_style.font_size)
             .to_rems(self.window_rem_size)
             .mul(rems)
     }
@@ -325,38 +335,23 @@ pub fn render_markdown_block(block: &ParsedMarkdownElement, cx: &mut RenderConte
 
 fn render_markdown_heading(parsed: &ParsedMarkdownHeading, cx: &mut RenderContext) -> AnyElement {
     let size = match parsed.level {
-        HeadingLevel::H1 => 2.,
+        HeadingLevel::H1 => 1.85,
         HeadingLevel::H2 => 1.5,
         HeadingLevel::H3 => 1.25,
-        HeadingLevel::H4 => 1.,
-        HeadingLevel::H5 => 0.875,
-        HeadingLevel::H6 => 0.85,
+        HeadingLevel::H4 => 1.125,
+        HeadingLevel::H5 | HeadingLevel::H6 => 1.0,
     };
-
     let text_size = cx.scaled_rems(size);
-
-    // was `DefiniteLength::from(text_size.mul(1.25))`
-    // let line_height = DefiniteLength::from(text_size.mul(1.25));
-    let line_height = text_size * 1.25;
-
-    // was `rems(0.15)`
-    // let padding_top = cx.scaled_rems(0.15);
-    let padding_top = rems(0.15);
-
-    // was `.pb_1()` = `rems(0.25)`
-    // let padding_bottom = cx.scaled_rems(0.25);
-    let padding_bottom = rems(0.25);
-
     let color = match parsed.level {
         HeadingLevel::H6 => cx.text_muted_color,
         _ => cx.text_color,
     };
     div()
-        .line_height(line_height)
+        .line_height(text_size * 1.35)
+        .font_weight(gpui::FontWeight::BOLD)
         .text_size(text_size)
         .text_color(color)
-        .pt(padding_top)
-        .pb(padding_bottom)
+        .pt(cx.scaled_rems(0.25))
         .children(render_markdown_text(&parsed.contents, cx))
         .whitespace_normal()
         .into_any()
@@ -775,7 +770,7 @@ fn render_markdown_code_block(
         .px_3()
         .py_3()
         .bg(cx.code_block_background_color)
-        .rounded_sm()
+        .rounded_lg()
         .child(body)
         .child(
             div()
@@ -885,7 +880,6 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
     let syntax_theme = cx.syntax_theme.clone();
     let workspace_clone = cx.workspace.clone();
     let code_span_bg_color = cx.code_span_background_color;
-    let text_style = cx.text_style.clone();
     let link_color = cx.link_color;
 
     for parsed_region in parsed_new {
@@ -913,6 +907,7 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
                                 range.clone(),
                                 HighlightStyle {
                                     color: Some(link_color),
+                                    font_weight: Some(gpui::FontWeight::MEDIUM),
                                     ..Default::default()
                                 },
                             ))
@@ -930,12 +925,23 @@ fn render_markdown_text(parsed_new: &MarkdownParagraph, cx: &mut RenderContext) 
                     }
                 }
                 let workspace = workspace_clone.clone();
+                let starts_with_file = cx.reading_size.is_some()
+                    && link_ranges.first().is_some_and(|range| range.start == 0)
+                    && matches!(links.first(), Some(Link::Path { .. }));
                 let element = div()
+                    .when(starts_with_file, |this| {
+                        this.relative().pl(cx.scaled_rems(1.3)).child(
+                            div().absolute().left_0().top(cx.scaled_rems(0.32)).child(
+                                ui::Icon::new(IconName::File)
+                                    .size(IconSize::Custom(cx.scaled_rems(1.0)))
+                                    .color(Color::Custom(link_color)),
+                            ),
+                        )
+                    })
                     .child(
                         InteractiveText::new(
                             element_id,
-                            StyledText::new(parsed.contents.clone())
-                                .with_default_highlights(&text_style, highlights),
+                            StyledText::new(parsed.contents.clone()).with_highlights(highlights),
                         )
                         .tooltip({
                             let links = links.clone();

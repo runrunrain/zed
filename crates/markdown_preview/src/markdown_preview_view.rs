@@ -542,9 +542,18 @@ impl Item for MarkdownPreviewView {
 
 impl Render for MarkdownPreviewView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let buffer_size = ThemeSettings::get_global(cx).buffer_font_size(cx);
-        let buffer_line_height = ThemeSettings::get_global(cx).buffer_line_height;
+        let settings = ThemeSettings::get_global(cx);
+        let body_size = settings.ui_font_size(cx);
+        let (background, foreground) = if cx.theme().appearance().is_light() {
+            (gpui::rgb(0xffffff).into(), gpui::rgb(0x1b1e20).into())
+        } else {
+            (
+                cx.theme().colors().editor_background,
+                cx.theme().colors().text,
+            )
+        };
 
+        let column = div().w_full().max_w(body_size * 55.0).flex_grow();
         v_flex()
             .image_cache(self.image_cache.clone())
             .id("MarkdownPreview")
@@ -557,11 +566,14 @@ impl Render for MarkdownPreviewView {
             .on_action(cx.listener(MarkdownPreviewView::scroll_up_by_item))
             .on_action(cx.listener(MarkdownPreviewView::scroll_down_by_item))
             .size_full()
-            .bg(cx.theme().colors().editor_background)
+            .bg(background)
             .p_4()
-            .text_size(buffer_size)
-            .line_height(relative(buffer_line_height.value()))
-            .child(div().flex_grow().map(|this| {
+            .items_center()
+            .font(settings.ui_font.clone())
+            .text_color(foreground)
+            .text_size(body_size)
+            .line_height(relative(1.65))
+            .child(column.map(|this| {
                 this.child(
                     list(
                         self.list_state.clone(),
@@ -576,6 +588,7 @@ impl Render for MarkdownPreviewView {
                                 window,
                                 cx,
                             )
+                            .with_reading_style(cx)
                             .with_checkbox_clicked_callback(cx.listener(
                                 move |this, e: &CheckboxClickedEvent, window, cx| {
                                     if let Some(editor) =
@@ -613,7 +626,13 @@ impl Render for MarkdownPreviewView {
                             div()
                                 .id(ix)
                                 .when(should_apply_padding, |this| {
-                                    this.pb(render_cx.scaled_rems(0.75))
+                                    let gap = if matches!(block, ParsedMarkdownElement::Heading(_))
+                                    {
+                                        0.4
+                                    } else {
+                                        1.0
+                                    };
+                                    this.pb(render_cx.scaled_rems(gap))
                                 })
                                 .group("markdown-block")
                                 .on_click(cx.listener(
@@ -639,7 +658,7 @@ impl Render for MarkdownPreviewView {
                                 .map(move |container| {
                                     let indicator = div()
                                         .h_full()
-                                        .w(px(4.0))
+                                        .w(px(2.0))
                                         .when(ix == selected_block, |this| {
                                             this.bg(cx.theme().colors().border)
                                         })
@@ -655,7 +674,7 @@ impl Render for MarkdownPreviewView {
                                     container.child(
                                         div()
                                             .relative()
-                                            .child(div().pl(scaled_rems).child(rendered_block))
+                                            .child(div().px(scaled_rems).child(rendered_block))
                                             .child(indicator.absolute().left_0().top_0()),
                                     )
                                 })
