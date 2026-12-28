@@ -29,6 +29,7 @@ struct Sheet {
     x: Vec<f32>,
     y: Vec<f32>,
     merges: Vec<Rect>,
+    occupied: Vec<(usize, usize)>,
 }
 
 #[derive(Clone, Copy)]
@@ -128,7 +129,21 @@ fn load(path: &Path) -> Result<Data> {
             _ if default_height > 0. => (default_height * 4. / 3.).clamp(3., 600.),
             _ => 20.,
         });
+        // Keep styled blanks transparent to text overflow, but never cross a formula.
+        let mut occupied = Vec::new();
+        for cell in sheet.get_cell_collection() {
+            if cell.get_value().is_empty() && cell.get_formula().is_empty() {
+                continue;
+            }
+            let pos = cell.get_coordinate();
+            let (row, col) = (*pos.get_row_num() as usize, *pos.get_col_num() as usize);
+            if (1..=height).contains(&row) && (1..=width).contains(&col) {
+                occupied.push((row - 1, col - 1));
+            }
+        }
+        occupied.sort_unstable();
         sheets.push(Sheet {
+            occupied,
             index,
             x,
             y,
@@ -304,17 +319,8 @@ fn value(cell: &excel::Cell) -> String {
     }
 }
 
-fn paint(
-    mut view: gpui::Div,
-    cell: &excel::Cell,
-    theme: &excel::drawing::Theme,
-    w: f32,
-    h: f32,
-) -> gpui::Div {
+fn paint_text(mut view: gpui::Div, cell: &excel::Cell, theme: &excel::drawing::Theme) -> gpui::Div {
     let style = cell.get_style();
-    if let Some(bg) = style.get_background_color() {
-        view = view.bg(rgb(color(bg, theme, 0xffffff)));
-    }
     let mut text = div()
         .w_full()
         .px(px(4.))
@@ -357,7 +363,51 @@ fn paint(
         Some(V::Top) => view.justify_start(),
         _ => view.justify_end(),
     };
-    view = view.child(text.flex_none().child(value(cell)));
+    view.child(text.flex_none().child(value(cell)))
+}
+
+fn overflow_end(
+    row: usize,
+    col: usize,
+    viewport_end: usize,
+    next: Option<(usize, usize)>,
+    merges: &[(usize, usize)],
+) -> usize {
+    let mut end = viewport_end;
+    if let Some((next_row, next_col)) = next
+        && next_row == row
+    {
+        end = end.min(next_col);
+    }
+    for &(left, _) in merges {
+        if left > col {
+            end = end.min(left);
+        }
+    }
+    end
+}
+
+fn overflows_right(cell: &excel::Cell) -> bool {
+    let alignment = cell.get_style().get_alignment();
+    cell.get_data_type() == "s"
+        && alignment.is_none_or(|a| {
+            !a.get_wrap_text()
+                && matches!(a.get_horizontal(), H::Left | H::General)
+                && *a.get_text_rotation() == 0
+        })
+}
+
+fn paint(
+    mut view: gpui::Div,
+    cell: &excel::Cell,
+    theme: &excel::drawing::Theme,
+    w: f32,
+    h: f32,
+) -> gpui::Div {
+    let style = cell.get_style();
+    if let Some(bg) = style.get_background_color() {
+        view = view.bg(rgb(color(bg, theme, 0xffffff)));
+    }
     if let Some(borders) = style.get_borders() {
         for (side, border) in [
             borders.get_left(),
@@ -453,7 +503,11 @@ impl Render for Preview {
             }));
         let mut cells = Vec::new();
         let mut covered = std::collections::HashSet::new();
+        let mut barriers = vec![Vec::new(); rows.len()];
         for &m in &sheet.merges {
+            for r in m.top.max(rows.start)..m.bottom.min(rows.end) {
+                barriers[r - rows.start].push((m.left, m.right));
+            }
             if m.right <= cols.start
                 || m.left >= cols.end
                 || m.bottom <= rows.start
@@ -483,6 +537,7 @@ impl Render for Preview {
                 }
             }
         }
+        let mut labels = Vec::new();
         for rect in cells {
             let (c, r) = (rect.left, rect.top);
             let (w, h) = (xs[rect.right] - xs[c], ys[rect.bottom] - ys[r]);
@@ -500,6 +555,9 @@ impl Render for Preview {
             });
             if let Some(item) = item {
                 cell = paint(cell, item, data.book.get_theme(), w, h);
+                if rect.right > c + 1 || rect.bottom > r + 1 {
+                    labels.push((rect, item));
+                }
             }
             if self.selected == Some((c, r)) {
                 cell = cell.child(area(0., 0., w, h).border_2().border_color(rgb(0x168557)));
@@ -512,6 +570,60 @@ impl Render for Preview {
                     cx.notify();
                 }),
             ));
+        }
+        // Include the previous occupied column when its text begins outside the viewport.
+        for r in rows.clone() {
+            if ys[r + 1] <= ys[r] {
+                continue;
+            }
+            let first = sheet
+                .occupied
+                .partition_point(|&pos| pos < (r, cols.start))
+                .saturating_sub(1);
+            let blocks = &barriers[r - rows.start];
+            for (i, &(row, c)) in sheet.occupied.iter().enumerate().skip(first) {
+                if row < r {
+                    continue;
+                }
+                if row > r || c >= cols.end {
+                    break;
+                }
+                if xs[c + 1] <= xs[c] || blocks.iter().any(|&(l, end)| l <= c && c < end) {
+                    continue;
+                }
+                let Some(item) = source.get_cell(((c + 1) as u32, (r + 1) as u32)) else {
+                    continue;
+                };
+                let right = if overflows_right(item) {
+                    overflow_end(r, c, cols.end, sheet.occupied.get(i + 1).copied(), blocks)
+                } else {
+                    c + 1
+                };
+                if right > cols.start {
+                    labels.push((
+                        Rect {
+                            left: c,
+                            top: r,
+                            right,
+                            bottom: r + 1,
+                        },
+                        item,
+                    ));
+                }
+            }
+        }
+        // Paint after all cell backgrounds so a blank neighbor cannot cover the label.
+        for (rect, item) in labels {
+            let (x, y) = (xs[rect.left], ys[rect.top]);
+            let layer = area(
+                left + x - ox,
+                top + y - oy,
+                xs[rect.right] - x,
+                ys[rect.bottom] - y,
+            )
+            .flex()
+            .flex_col();
+            grid = grid.child(paint_text(layer, item, data.book.get_theme()));
         }
         let header = |x, y, w, h| {
             area(x, y, w, h)
@@ -627,5 +739,34 @@ impl Render for Preview {
             )
             .child(grid)
             .child(tabs)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn text_spills_only_through_empty_neighbors() {
+        assert_eq!(overflow_end(8, 2, 20, None, &[]), 20);
+        assert_eq!(overflow_end(8, 2, 20, Some((9, 1)), &[]), 20);
+        assert_eq!(overflow_end(8, 2, 20, Some((8, 3)), &[]), 3);
+        assert_eq!(
+            overflow_end(8, 2, 20, Some((8, 12)), &[(9, 11), (0, 2), (6, 8)]),
+            6
+        );
+        assert_eq!(overflow_end(8, 2, 7, Some((8, 12)), &[]), 7);
+    }
+
+    #[test]
+    fn wrapped_and_numeric_cells_stay_in_bounds() {
+        let mut cell = excel::Cell::default();
+        cell.set_value("长文本");
+        assert!(overflows_right(&cell));
+        cell.get_style_mut().get_alignment_mut().set_wrap_text(true);
+        assert!(!overflows_right(&cell));
+        let mut number = excel::Cell::default();
+        number.set_value_number(12345.);
+        assert!(!overflows_right(&number));
     }
 }
