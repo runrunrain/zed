@@ -21819,7 +21819,7 @@ dependencies = [
 
 [[package]]
 name = "zed"
-version = "0.227.1-codex.2"
+version = "0.227.1-codex.3"
 dependencies = [
  "acp_thread",
  "acp_tools",

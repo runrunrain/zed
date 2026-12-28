@@ -277,9 +277,15 @@ impl<'a> MarkdownParser<'a> {
                     text.push('\n');
                 }
 
-                // We want to ignore any inline HTML tags in the text but keep
-                // the text between them
-                Event::InlineHtml(_) => {}
+                Event::InlineHtml(html) => {
+                    // Only translate explicit line breaks, leaving other inline tags inert.
+                    if let Some(tag) = html.strip_prefix('<').and_then(|s| s.strip_suffix('>')) {
+                        let name = tag.strip_suffix('/').unwrap_or(tag).trim_end();
+                        if name.eq_ignore_ascii_case("br") {
+                            text.push('\n');
+                        }
+                    }
+                }
 
                 Event::Text(t) => {
                     text.push_str(t.as_ref());
@@ -2711,6 +2717,21 @@ Some other content
             parse(markdown).await.children[0],
             ParsedMarkdownElement::Table(expected_table)
         );
+    }
+
+    #[gpui::test]
+    async fn test_inline_breaks_in_table() {
+        let parsed =
+            parse("| Header |\n| --- |\n| **A**<br>**B**<br/><BR />C<br >`<br>`<span>D</span> |")
+                .await;
+        let [ParsedMarkdownElement::Table(table)] = parsed.children.as_slice() else {
+            panic!("expected one table");
+        };
+        let [MarkdownParagraphChunk::Text(content)] = table.body[0].columns[0].children.as_slice()
+        else {
+            panic!("expected text in the cell");
+        };
+        assert_eq!(content.contents.as_ref(), "A\nB\n\nC\n<br>D");
     }
 
     #[gpui::test]
