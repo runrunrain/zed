@@ -16,7 +16,7 @@
 
 Markdown 表格跟随主题，采用加粗表头、横向细分隔线和宽松行距，保留文档指定的列对齐方式。
 
-直接打开本地 [Excel 示例](examples/xlsx/schedule.xlsx) 查看原生只读网格。底部切换工作表，Shift + 滚轮横向滚动，单击单元格后可按 Ctrl+C 复制。预览保留常用单元格样式，不重新计算公式，不显示图表或复杂条件格式。文件大小上限为 64 MiB，解压后为 192 MiB。解析使用 [umya-spreadsheet](legal/umya-spreadsheet.txt)。
+直接打开本地 [Excel 示例](examples/xlsx/schedule.xlsx) 查看原生只读网格。支持工作簿内嵌的 PNG、JPEG 等常见图片。按住鼠标左键可在图片或表格上拖动画布。底部切换工作表，Shift + 滚轮横向滚动，单击单元格后可按 Ctrl+C 复制。预览保留常用单元格样式，不重新计算公式，不显示图表或复杂条件格式。文件大小上限为 64 MiB，解压后为 192 MiB。解析使用 [umya-spreadsheet](legal/umya-spreadsheet.txt)。
 
 ## 设置与更新
 

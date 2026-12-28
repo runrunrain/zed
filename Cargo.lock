@@ -4362,8 +4362,10 @@ dependencies = [
  "editor",
  "feature_flags",
  "gpui",
+ "image",
  "log",
  "project",
+ "roxmltree",
  "text",
  "ui",
  "umya-spreadsheet",
@@ -21819,7 +21821,7 @@ dependencies = [
 
 [[package]]
 name = "zed"
-version = "0.227.1-codex.4"
+version = "0.227.1-codex.5"
 dependencies = [
  "acp_thread",
  "acp_tools",

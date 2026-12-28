@@ -1,4 +1,6 @@
+mod pictures;
 use anyhow::{Result, ensure};
+use gpui::StyledImage;
 use gpui::{AppContext, Entity, EventEmitter, FocusHandle, Focusable, Task, rgb};
 use project::{Project, ProjectEntryId, ProjectPath};
 use std::{fs::File, io::BufReader, path::Path};
@@ -25,6 +27,7 @@ struct Data {
 }
 
 struct Sheet {
+    pictures: Vec<pictures::Picture>,
     index: usize,
     x: Vec<f32>,
     y: Vec<f32>,
@@ -60,6 +63,7 @@ fn load(path: &Path) -> Result<Data> {
             .checked_sub(archive.by_index_raw(i)?.size())
             .ok_or_else(|| anyhow::anyhow!("XLSX > 192 MiB (uncompressed)"))?;
     }
+    let mut all_pictures = pictures::read(&mut archive);
     let book = excel::reader::xlsx::read_reader(archive.into_inner(), true)?;
     let mut sheets = Vec::new();
     for (index, sheet) in book.get_sheet_collection().iter().enumerate() {
@@ -98,6 +102,10 @@ fn load(path: &Path) -> Result<Data> {
             width <= 16384 && height <= 1048576,
             "Invalid XLSX dimensions"
         );
+        let pictures = all_pictures.remove(sheet.get_name()).unwrap_or_default();
+        for picture in &pictures {
+            picture.expand(&mut width, &mut height);
+        }
         width = width.max(26);
         height = height.max(100);
         let defaults = sheet.get_sheet_format_properties();
@@ -143,6 +151,7 @@ fn load(path: &Path) -> Result<Data> {
         }
         occupied.sort_unstable();
         sheets.push(Sheet {
+            pictures,
             occupied,
             index,
             x,
@@ -196,7 +205,14 @@ impl project::ProjectItem for Workbook {
     }
 }
 
+struct Pan {
+    origin: gpui::Point<gpui::Pixels>,
+    offset: (f32, f32),
+    moved: bool,
+}
+
 pub(super) struct Preview {
+    pan: Option<Pan>,
     workbook: Entity<Workbook>,
     focus: FocusHandle,
     active: usize,
@@ -240,6 +256,7 @@ impl ProjectItem for Preview {
             workbook,
             focus: cx.focus_handle(),
             active: 0,
+            pan: None,
             offset: (0., 0.),
             selected: None,
             viewport: gpui::ScrollHandle::new(),
@@ -478,8 +495,16 @@ impl Render for Preview {
         } else {
             screen.height
         };
-        let max_x = (xs.last().copied().unwrap_or_default() + left - f32::from(width)).max(0.);
-        let max_y = (ys.last().copied().unwrap_or_default() + top - f32::from(height)).max(0.);
+        let mut right_edge = xs.last().copied().unwrap_or_default();
+        let mut bottom_edge = ys.last().copied().unwrap_or_default();
+        for pic in &sheet.pictures {
+            if let Some((_, _, r, b)) = pic.bounds(xs, ys) {
+                right_edge = right_edge.max(r);
+                bottom_edge = bottom_edge.max(b);
+            }
+        }
+        let max_x = (right_edge + left - f32::from(width)).max(0.);
+        let max_y = (bottom_edge + top - f32::from(height)).max(0.);
         let (ox, oy) = (self.offset.0.min(max_x), self.offset.1.min(max_y));
         let cols = visible(xs, ox, f32::from(width));
         let rows = visible(ys, oy, f32::from(height));
@@ -491,6 +516,57 @@ impl Render for Preview {
             .overflow_hidden()
             .bg(rgb(0xffffff))
             .track_scroll(&self.viewport)
+            .cursor(if self.pan.is_some() {
+                gpui::CursorStyle::ClosedHand
+            } else {
+                gpui::CursorStyle::OpenHand
+            })
+            .on_mouse_down(
+                gpui::MouseButton::Left,
+                cx.listener(move |this, e: &gpui::MouseDownEvent, window, cx| {
+                    this.focus.focus(window, cx);
+                    this.pan = Some(Pan {
+                        origin: e.position,
+                        offset: (ox, oy),
+                        moved: false,
+                    });
+                    cx.notify();
+                }),
+            )
+            .on_mouse_move(cx.listener(move |this, e: &gpui::MouseMoveEvent, _, cx| {
+                let Some(pan) = this.pan.as_mut() else { return };
+                if e.pressed_button != Some(gpui::MouseButton::Left) {
+                    this.pan = None;
+                    cx.notify();
+                    return;
+                }
+                let delta = e.position - pan.origin;
+                let (dx, dy) = (f32::from(delta.x), f32::from(delta.y));
+                if !pan.moved && dx * dx + dy * dy < 16. {
+                    return;
+                }
+                pan.moved = true;
+                this.offset = (
+                    (pan.offset.0 - dx).clamp(0., max_x),
+                    (pan.offset.1 - dy).clamp(0., max_y),
+                );
+                cx.notify();
+            }))
+            .on_mouse_up(
+                gpui::MouseButton::Left,
+                cx.listener(|this, _, _, cx| {
+                    this.pan = None;
+                    cx.notify();
+                }),
+            )
+            .on_mouse_up_out(
+                gpui::MouseButton::Left,
+                cx.listener(|this, _, _, cx| {
+                    if this.pan.take().is_some() {
+                        cx.notify();
+                    }
+                }),
+            )
             .on_scroll_wheel(cx.listener(move |this, e: &gpui::ScrollWheelEvent, _, cx| {
                 let d = e.delta.pixel_delta(px(28.));
                 let (mut dx, mut dy) = (f32::from(d.x), f32::from(d.y));
@@ -562,9 +638,12 @@ impl Render for Preview {
             if self.selected == Some((c, r)) {
                 cell = cell.child(area(0., 0., w, h).border_2().border_color(rgb(0x168557)));
             }
-            grid = grid.child(cell.on_mouse_down(
+            grid = grid.child(cell.on_mouse_up(
                 gpui::MouseButton::Left,
                 cx.listener(move |this, _, window, cx| {
+                    if !this.pan.as_ref().is_some_and(|pan| !pan.moved) {
+                        return;
+                    }
                     this.focus.focus(window, cx);
                     this.selected = Some((c, r));
                     cx.notify();
@@ -625,6 +704,21 @@ impl Render for Preview {
             .flex_col();
             grid = grid.child(paint_text(layer, item, data.book.get_theme()));
         }
+        for picture in &sheet.pictures {
+            let Some((l, t, r, b)) = picture.bounds(xs, ys) else {
+                continue;
+            };
+            if r <= ox || b <= oy || l >= ox + f32::from(width) || t >= oy + f32::from(height) {
+                continue;
+            }
+            grid = grid.child(
+                area(left + l - ox, top + t - oy, r - l, b - t).child(
+                    gpui::img(picture.image.clone())
+                        .size_full()
+                        .object_fit(gpui::ObjectFit::Fill),
+                ),
+            );
+        }
         let header = |x, y, w, h| {
             area(x, y, w, h)
                 .bg(rgb(0xf2f5f7))
@@ -680,6 +774,7 @@ impl Render for Preview {
                     })
                     .child(name)
                     .on_click(cx.listener(move |this, _, _, cx| {
+                        this.pan = None;
                         this.active = i;
                         this.offset = (0., 0.);
                         this.selected = None;
@@ -701,9 +796,9 @@ impl Render for Preview {
                 .unwrap_or_default();
             format!("{}{}    │    {}", label(c), r + 1, detail)
         } else if chinese {
-            "滚轮纵向滚动，Shift + 滚轮横向滚动".to_owned()
+            "按住左键拖动画布，Shift + 滚轮横向滚动".to_owned()
         } else {
-            "Shift + wheel to scroll horizontally".to_owned()
+            "Drag to pan, Shift + wheel to scroll horizontally".to_owned()
         };
         v_flex()
             .size_full()
