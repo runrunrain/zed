@@ -29,7 +29,7 @@ try {
         if ($LASTEXITCODE) { throw 'Release build failed' }
     }
     $stage = (New-Item -ItemType Directory "target/package-$([guid]::NewGuid())").FullName
-    foreach ($dir in 'bin','x64','examples/markdown','licenses') {
+    foreach ($dir in 'bin','x64','examples/markdown','examples/xlsx','licenses') {
         New-Item -ItemType Directory "$stage/$dir" | Out-Null
     }
     Copy-Item target/release/zed.exe "$stage/Zed.exe"
@@ -37,6 +37,8 @@ try {
     Copy-Item README.md,CHANGELOG.md,LICENSE-AGPL,LICENSE-APACHE,LICENSE-GPL $stage
     Copy-Item crates/ui/locales/LICENSE "$stage/licenses/zed-loc.txt"
     Copy-Item examples/markdown/reading.md "$stage/examples/markdown"
+    Copy-Item examples/xlsx/schedule.xlsx "$stage/examples/xlsx"
+    Copy-Item legal/umya-spreadsheet.txt "$stage/licenses"
     $ags = 'https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/AGS_SDK/v6.3.0'
     Copy-Item (Get-VerifiedAsset amd_ags_x64.dll "$ags/ags_lib/lib/amd_ags_x64.dll" B27B070CA39DC37984FB3DDE0187515D36094E72CB881D7A99BD1055BEFD8DA2) $stage
     Copy-Item (Get-VerifiedAsset ags-license.txt "$ags/LICENSE.txt" 23A6E8FC35DE67D8C703134A6539736317438A5D9F90AB9CA9D04236EBF6AC81) "$stage/licenses"

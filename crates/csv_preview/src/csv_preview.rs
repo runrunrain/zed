@@ -19,6 +19,7 @@ mod renderer;
 mod settings;
 mod table_data_engine;
 mod types;
+mod xlsx;
 
 actions!(csv, [OpenPreview, OpenPreviewToTheSide]);
 
@@ -45,6 +46,7 @@ pub struct CsvPreviewView {
 }
 
 pub fn init(cx: &mut App) {
+    workspace::register_project_item::<xlsx::Preview>(cx);
     cx.observe_new(|workspace: &mut Workspace, _, _| {
         CsvPreviewView::register(workspace);
     })

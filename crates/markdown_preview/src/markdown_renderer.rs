@@ -178,8 +178,6 @@ pub struct RenderContext<'a> {
     buffer_text_style: TextStyle,
     reading_size: Option<AbsoluteLength>,
     border_color: Hsla,
-    title_bar_background_color: Hsla,
-    panel_background_color: Hsla,
     text_color: Hsla,
     link_color: Hsla,
     window_rem_size: Pixels,
@@ -219,8 +217,6 @@ impl<'a> RenderContext<'a> {
             reading_size: None,
             syntax_theme: theme.syntax().clone(),
             border_color: theme.colors().border,
-            title_bar_background_color: theme.colors().title_bar_background,
-            panel_background_color: theme.colors().panel_background,
             text_color: theme.colors().text,
             link_color: theme.colors().text_accent,
             window_rem_size: window.rem_size(),
@@ -646,16 +642,18 @@ fn render_markdown_table(parsed: &ParsedMarkdownTable, cx: &mut RenderContext) -
                 .col_span(cell.col_span.min(max_column_count - col_idx) as u16)
                 .row_span(cell.row_span.min(total_rows - row_idx) as u16)
                 .children(render_markdown_text(&cell.children, cx))
-                .px_2()
-                .py_1()
-                .when(col_idx > 0, |this| this.border_l_1())
-                .when(row_idx > 0, |this| this.border_t_1())
-                .border_color(cx.border_color)
-                .when(cell.is_header, |this| {
-                    this.bg(cx.title_bar_background_color)
+                .pr(cx.scaled_rems(0.9))
+                .py(cx.scaled_rems(if cell.is_header { 0.35 } else { 0.7 }))
+                .when(row_idx + cell.row_span < total_rows, |v| {
+                    v.border_b_1()
+                        .border_color(cx.border_color.alpha(if cell.is_header {
+                            1.0
+                        } else {
+                            0.45
+                        }))
                 })
-                .when(cell.row_span > 1, |this| this.justify_center())
-                .when(row_idx % 2 == 1, |this| this.bg(cx.panel_background_color));
+                .when(cell.is_header, |v| v.font_weight(gpui::FontWeight::BOLD))
+                .when(cell.row_span > 1, |v| v.justify_center());
 
             cells.push(cell_element);
 
@@ -678,11 +676,15 @@ fn render_markdown_table(parsed: &ParsedMarkdownTable, cx: &mut RenderContext) -
                 continue;
             }
 
-            let empty_cell = div()
-                .when(col_idx > 0, |this| this.border_l_1())
-                .when(row_idx > 0, |this| this.border_t_1())
-                .border_color(cx.border_color)
-                .when(row_idx % 2 == 1, |this| this.bg(cx.panel_background_color));
+            let empty_cell = div().when(row_idx + 1 < total_rows, |v| {
+                v.border_b_1().border_color(cx.border_color.alpha(
+                    if row_idx < parsed.header.len() {
+                        1.0
+                    } else {
+                        0.45
+                    },
+                ))
+            });
 
             cells.push(empty_cell);
             col_idx += 1;
@@ -693,9 +695,7 @@ fn render_markdown_table(parsed: &ParsedMarkdownTable, cx: &mut RenderContext) -
         .when_some(parsed.caption.as_ref(), |this, caption| {
             this.children(render_markdown_text(caption, cx))
         })
-        .border_1()
-        .border_color(cx.border_color)
-        .rounded_sm()
+        .w_full()
         .overflow_hidden()
         .child(
             div()

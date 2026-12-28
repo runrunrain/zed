@@ -8,6 +8,9 @@ edition.workspace = true
 path = "src/csv_preview.rs"
 
 [dependencies]
+project.workspace = true
+umya-spreadsheet = "=2.3.3"
+zip = { version = "2.2.1", default-features = false, features = ["deflate"] }
 anyhow.workspace = true
 feature_flags.workspace = true
 gpui.workspace = true

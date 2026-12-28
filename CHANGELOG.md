@@ -1,5 +1,13 @@
 # 版本记录
 
+## 0.227.1-codex.2
+
+- Markdown 预览的表格跟随主题，表头加粗，行间保留细横线，移除外框、竖线和交替底色。
+- 新增本地 XLSX 只读预览，沿用 Excel 网格，保留行列标识、合并区域、行高、列宽及常用字体、颜色、边框和数字格式。支持切换工作表和复制单个单元格。
+- 公式使用已保存的计算结果，缺少结果时显示公式。暂不支持编辑、重算、图表和复杂条件格式。
+
+Windows x64 未签名压缩包。退出旧版定制 Zed，完整解压到新目录，运行 Zed.exe。可打开 examples/markdown/reading.md 并按 Ctrl+Shift+V，或直接打开 examples/xlsx/schedule.xlsx。
+
 ## 0.227.1-codex.1
 
 首个 Windows x64 版本，基于 Zed 0.227.1。
